@@ -1,0 +1,4166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Din Analiz | İslamiyet, Hristiyanlık, Yahudilik</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0e1116;
+      color: #f1f5f9;
+      font-family: Arial, sans-serif;
+    }
+
+    @keyframes searchDropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* İtemsatış Tarzı Yapışkan Üst Bar */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 950;
+      background-color: rgba(22, 27, 34, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2a313c;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .header-top-row {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .logo span {
+      color: #ef4444;
+    }
+
+    /* Bar İçindeki Google Tarzı Arama Motoru */
+    .header-search-wrap {
+      flex: 1;
+      max-width: 560px;
+      min-width: 180px;
+      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .header-search-wrap:focus-within {
+      max-width: 620px;
+    }
+
+    .google-search-shell {
+      background: linear-gradient(180deg, #1b222c 0%, #151a22 100%);
+      border: 1px solid #30363d;
+      border-radius: 999px;
+      padding: 4px 8px 4px 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.25s ease,
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .google-search-shell:hover {
+      border-color: #4b5563;
+    }
+
+    .google-search-shell:focus-within {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2),
+                  0 8px 22px rgba(37, 99, 235, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .google-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .google-search-icon {
+      font-size: 15px;
+      color: #9ca3af;
+      flex-shrink: 0;
+      user-select: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+    }
+
+    .google-search-shell:focus-within .google-search-icon {
+      color: #60a5fa;
+      transform: scale(1.15) rotate(-8deg);
+    }
+
+    .google-search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      color: #f8fafc;
+      border: none;
+      padding: 6px 4px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    .google-search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .google-search-input:focus {
+      outline: none;
+    }
+
+    .google-search-clear {
+      background-color: #262d38;
+      color: #cbd5e1;
+      border: 1px solid #374151;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .google-search-clear:hover {
+      background-color: #323b49;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .active-users-btn {
+      background-color: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .active-users-btn:hover {
+      background-color: rgba(34, 197, 94, 0.22);
+      border-color: rgba(34, 197, 94, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .active-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      display: inline-block;
+    }
+
+    .nav-btn {
+      background-color: #21262d;
+      color: #ffffff;
+      border: 1px solid #30363d;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: #ef4444;
+      transform: translateY(-1px);
+    }
+
+    /* Sabit Bar Altında Açılan Canlı Arama Sonuç Paneli */
+    .header-search-dropdown {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px 14px 18px;
+      animation: searchDropIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .header-search-meta {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .home-search-results {
+      max-height: 58vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .header-top-row {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 10px;
+      }
+
+      .header-search-wrap {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .header-search-wrap:focus-within {
+        max-width: 100%;
+      }
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 96px 18px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 30px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 15px;
+    }
+
+    .bio-box {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .bio-handle {
+      color: #ef4444;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .bio-text {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .search-hit-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-left: 6px;
+    }
+
+    mark.search-hl {
+      background-color: rgba(250, 204, 21, 0.28);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      border-radius: 4px;
+      padding: 0 3px;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 12px;
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      transition: border-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      border-color: #ef4444;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h2 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0 0 12px 0;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .go-text {
+      color: #ef4444;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .arg-banner {
+      margin-top: 18px;
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-left: 4px solid #ef4444;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      transition: border-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .arg-banner:hover {
+      border-color: #ef4444;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .arg-banner h2 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+    }
+
+    .arg-banner p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .filter-toolbar {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-search-input {
+      flex: 1;
+      min-width: 200px;
+      background-color: #0e1116;
+      color: #f1f5f9;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    .filter-search-input:focus,
+    .filter-select:focus {
+      outline: none;
+      border-color: #ef4444;
+    }
+
+    .filter-select {
+      background-color: #0e1116;
+      color: #f1f5f9;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .filter-meta-info {
+      font-size: 12px;
+      color: #9ca3af;
+      width: 100%;
+    }
+
+    .admin-bar {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-status {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .admin-status.active {
+      color: #4ade80;
+      font-weight: bold;
+    }
+
+    .admin-login-inline {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .backup-panel {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .backup-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #e2e8f0;
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .admin-pass-input {
+      background-color: #0e1116;
+      color: #f1f5f9;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 7px 34px 7px 10px;
+      font-size: 13px;
+      width: 170px;
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
+    .eye-toggle-btn:hover {
+      color: #ffffff;
+    }
+
+    .admin-btn {
+      background-color: #21262d;
+      color: #f1f5f9;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .admin-btn:hover {
+      border-color: #ef4444;
+    }
+
+    .admin-btn.danger {
+      background-color: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .admin-btn.danger:hover {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .admin-btn.primary {
+      background-color: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    .arg-form-box {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      width: 100%;
+      box-sizing: border-box;
+      background-color: #0e1116;
+      color: #f1f5f9;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #ef4444;
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .picker-box {
+      background-color: #0e1116;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .picker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .picker-crumb {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .picker-back-btn {
+      background-color: #21262d;
+      color: #f1f5f9;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .picker-back-btn:hover {
+      border-color: #ef4444;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .picker-choice {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: left;
+      color: #f1f5f9;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+
+    .picker-choice:hover {
+      border-color: #ef4444;
+    }
+
+    .picker-choice strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .picker-choice span {
+      display: block;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .picker-verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .picker-verse-item {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: left;
+      color: #f1f5f9;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+
+    .picker-verse-item:hover {
+      border-color: #ef4444;
+    }
+
+    .picker-verse-item strong {
+      display: block;
+      font-size: 14px;
+      color: #ef4444;
+      margin-bottom: 3px;
+    }
+
+    .picker-verse-item span {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .selected-verse-box {
+      margin-top: 10px;
+      background-color: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #fca5a5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .change-verse-btn {
+      background-color: transparent;
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .submit-arg-btn {
+      background-color: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-arg-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .arg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .arg-verse-tag {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .arg-body {
+      font-size: 15px;
+      color: #f1f5f9;
+      white-space: pre-line;
+    }
+
+    .admin-reply-box {
+      margin-top: 12px;
+      background-color: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .admin-reply-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #f87171;
+      font-weight: bold;
+    }
+
+    .admin-reply-text {
+      font-size: 14px;
+      color: #e2e8f0;
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+
+    .admin-controls {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #30363d;
+    }
+
+    .admin-controls-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .admin-reply-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-reply-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 75px;
+      resize: vertical;
+      background-color: #0e1116;
+      color: #f1f5f9;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+    }
+
+    .page-title {
+      border-bottom: 1px solid #2a313c;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-title h1 {
+      margin: 0 0 6px 0;
+      font-size: 25px;
+    }
+
+    .page-title p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    .entry {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-left: 4px solid #ef4444;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      line-height: 1.6;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .entry.clickable-entry {
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .entry.clickable-entry:hover {
+      border-color: #ef4444;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .entry-question {
+      color: #ef4444;
+      font-weight: bold;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .entry-verse {
+      font-size: 15px;
+      color: #f1f5f9;
+    }
+
+    .entry-verse strong {
+      color: #cbd5e1;
+    }
+
+    .entry-note {
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background-color: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 7px;
+    }
+
+    .entry-note-label {
+      color: #f87171;
+      font-weight: bold;
+      margin-right: 4px;
+    }
+
+    .entry-open-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #ef4444;
+      display: inline-block;
+    }
+
+    /* Ayet Detay Sayfası Blokları */
+    .detail-block {
+      background-color: #161b22;
+      border: 1px solid #2a313c;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      line-height: 1.65;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .detail-block.normal-verse {
+      border-left: 4px solid #ef4444;
+    }
+
+    .detail-block.tabari-box {
+      border-left: 4px solid #60a5fa;
+    }
+
+    .detail-block.muqatil-box {
+      border-left: 4px solid #a78bfa;
+    }
+
+    .detail-block.source-box {
+      border-left: 4px solid #34d399;
+    }
+
+    .detail-block-title {
+      margin: 0 0 10px 0;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .detail-block.normal-verse .detail-block-title {
+      color: #f87171;
+    }
+
+    .detail-block.tabari-box .detail-block-title {
+      color: #93c5fd;
+    }
+
+    .detail-block.muqatil-box .detail-block-title {
+      color: #c4b5fd;
+    }
+
+    .detail-block.source-box .detail-block-title {
+      color: #6ee7b7;
+    }
+
+    .detail-block-text {
+      margin: 0;
+      font-size: 15px;
+      color: #f1f5f9;
+      white-space: pre-line;
+    }
+
+    .detail-actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .empty {
+      background-color: #161b22;
+      border: 1px dashed #30363d;
+      border-radius: 10px;
+      padding: 22px;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    @keyframes fabPulse {
+      0%, 100% {
+        box-shadow: 0 8px 26px rgba(139, 92, 246, 0.45), 0 0 0 0 rgba(236, 72, 153, 0.45);
+      }
+      50% {
+        box-shadow: 0 12px 32px rgba(6, 182, 212, 0.5), 0 0 0 8px rgba(139, 92, 246, 0);
+      }
+    }
+
+    @keyframes liveDotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @keyframes widgetPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #06b6d4 100%);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      font-size: 25px;
+      cursor: pointer;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fabPulse 3.2s infinite ease-in-out;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .chat-fab:hover {
+      transform: scale(1.09) rotate(-4deg);
+    }
+
+    .chat-fab:active {
+      transform: scale(0.94);
+    }
+
+    .chat-fab-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      border: 2px solid #0e1116;
+      animation: liveDotBlink 1.8s infinite ease-in-out;
+    }
+
+    .chat-widget {
+      position: fixed;
+      right: 22px;
+      bottom: 94px;
+      width: 375px;
+      max-width: calc(100vw - 24px);
+      height: 525px;
+      max-height: calc(100vh - 115px);
+      background: linear-gradient(180deg, #17152b 0%, #101726 100%);
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(8, 10, 24, 0.72), 0 0 24px rgba(139, 92, 246, 0.18);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: widgetPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chat-widget.hidden {
+      display: none;
+    }
+
+    .chat-widget-header {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 55%, #0284c7 100%);
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .chat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: #86efac;
+    }
+
+    .chat-live-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #4ade80;
+      animation: liveDotBlink 1.5s infinite;
+    }
+
+    .chat-widget-title {
+      font-weight: bold;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .chat-widget-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-mini-btn {
+      background-color: rgba(15, 23, 42, 0.32);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .chat-mini-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .chat-close-btn {
+      background: rgba(15, 23, 42, 0.28);
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      color: #ffffff;
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .chat-close-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .chat-admin-panel {
+      background-color: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .chat-admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chat-pass-input {
+      background-color: #0b1020;
+      color: #f8fafc;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 8px;
+      padding: 5px 28px 5px 9px;
+      font-size: 12px;
+      width: 150px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #0b1020;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 48%);
+    }
+
+    .chat-msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 88%;
+    }
+
+    .chat-msg-row.mine {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .chat-msg-row.other {
+      align-self: flex-start;
+    }
+
+    .chat-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 12px;
+      color: #0b1020;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .chat-bubble {
+      background-color: #182038;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 15px 15px 15px 4px;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .chat-msg-row.mine .chat-bubble {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.32) 0%, rgba(6, 182, 212, 0.26) 100%);
+      border-color: rgba(139, 92, 246, 0.48);
+      border-radius: 15px 15px 4px 15px;
+    }
+
+    .chat-bubble-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 3px;
+    }
+
+    .chat-bubble-author {
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .chat-bubble-time {
+      color: #94a3b8;
+      font-size: 10px;
+    }
+
+    .chat-bubble-text {
+      color: #f8fafc;
+      word-break: break-word;
+      white-space: pre-line;
+    }
+
+    .chat-bubble-del {
+      margin-top: 6px;
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .chat-bubble-del:hover {
+      background: #f43f5e;
+      color: #ffffff;
+    }
+
+    .chat-empty {
+      margin: auto;
+      color: #94a3b8;
+      font-size: 13px;
+      text-align: center;
+      background-color: rgba(24, 32, 56, 0.65);
+      border: 1px dashed rgba(139, 92, 246, 0.35);
+      padding: 16px 20px;
+      border-radius: 14px;
+    }
+
+    .chat-emoji-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px 10px 0 10px;
+      background-color: #131a2e;
+      border-top: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .chat-emoji-btn {
+      flex: 1;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 4px 0;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chat-emoji-btn:hover {
+      background-color: rgba(139, 92, 246, 0.22);
+      border-color: rgba(139, 92, 246, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .chat-composer {
+      background-color: #131a2e;
+      padding: 8px 10px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chat-nick-input {
+      background-color: #0b1020;
+      color: #f8fafc;
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .chat-send-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .chat-msg-input {
+      flex: 1;
+      background-color: #0b1020;
+      color: #f8fafc;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+    }
+
+    .chat-msg-input:focus,
+    .chat-nick-input:focus,
+    .chat-pass-input:focus {
+      outline: none;
+      border-color: #ec4899;
+    }
+
+    .chat-send-btn {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+    }
+
+    .chat-send-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    body,
+    .sticky-header,
+    .logo,
+    .nav-btn,
+    .active-users-btn,
+    .bio-box,
+    .google-search-shell,
+    .google-search-input,
+    .google-search-clear,
+    .card,
+    .arg-banner,
+    .admin-bar,
+    .backup-panel,
+    .filter-toolbar,
+    .filter-search-input,
+    .filter-select,
+    .admin-pass-input,
+    .admin-btn,
+    .arg-form-box,
+    .form-control,
+    .picker-box,
+    .picker-choice,
+    .picker-verse-item,
+    .picker-back-btn,
+    .admin-reply-box,
+    .admin-reply-textarea,
+    .entry,
+    .detail-block,
+    .empty,
+    .page-title,
+    .hero p,
+    .card p,
+    .arg-banner p,
+    .page-title p,
+    .bio-text,
+    .entry-verse,
+    .entry-verse strong,
+    .entry-note,
+    .detail-block-text,
+    .arg-body,
+    .arg-meta,
+    .admin-status,
+    .admin-reply-text,
+    .picker-crumb,
+    .picker-choice span,
+    .picker-verse-item span,
+    .form-group label {
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-toggle-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .theme-toggle-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+      color: #f8fafc;
+      border: 1px solid #374151;
+      padding: 7px 14px 7px 9px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-toggle-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      border-color: #ef4444;
+    }
+
+    .theme-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .theme-icon-orb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.12);
+      font-size: 15px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.45s ease;
+    }
+
+    .theme-toggle-btn.animating .theme-icon-orb {
+      transform: rotate(360deg) scale(1.15);
+    }
+
+    .theme-label {
+      transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-block;
+    }
+
+    .theme-label.fade-out {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    body.light-mode {
+      background-color: #f4f6f9;
+      color: #111827;
+    }
+
+    body.light-mode .sticky-header {
+      background-color: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid #d1d5db;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    body.light-mode .logo {
+      color: #111827;
+    }
+
+    body.light-mode .nav-btn {
+      background-color: #f3f4f6;
+      color: #111827;
+      border: 1px solid #cbd5e1;
+    }
+
+    body.light-mode .active-users-btn {
+      background-color: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    body.light-mode .theme-toggle-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #1f2937;
+      border: 1px solid #f59e0b;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+    }
+
+    body.light-mode .theme-toggle-btn:hover {
+      border-color: #d97706;
+    }
+
+    body.light-mode .theme-icon-orb {
+      background-color: rgba(245, 158, 11, 0.22);
+    }
+
+    body.light-mode .hero p,
+    body.light-mode .card p,
+    body.light-mode .arg-banner p,
+    body.light-mode .page-title p,
+    body.light-mode .empty,
+    body.light-mode .arg-meta,
+    body.light-mode .admin-status,
+    body.light-mode .filter-meta-info,
+    body.light-mode .header-search-meta,
+    body.light-mode .picker-crumb,
+    body.light-mode .picker-choice span,
+    body.light-mode .picker-verse-item span {
+      color: #4b5563;
+    }
+
+    body.light-mode .bio-box,
+    body.light-mode .google-search-shell,
+    body.light-mode .card,
+    body.light-mode .arg-banner,
+    body.light-mode .admin-bar,
+    body.light-mode .backup-panel,
+    body.light-mode .filter-toolbar,
+    body.light-mode .arg-form-box,
+    body.light-mode .entry,
+    body.light-mode .detail-block,
+    body.light-mode .empty,
+    body.light-mode .picker-choice,
+    body.light-mode .picker-verse-item {
+      background: #ffffff;
+      border-color: #d1d5db;
+    }
+
+    body.light-mode .google-search-shell:focus-within {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15),
+                  0 8px 20px rgba(37, 99, 235, 0.12);
+    }
+
+    body.light-mode .google-search-input {
+      color: #111827;
+    }
+
+    body.light-mode .google-search-clear {
+      background-color: #f3f4f6;
+      color: #111827;
+      border-color: #cbd5e1;
+    }
+
+    body.light-mode mark.search-hl {
+      background-color: #fef08a;
+      color: #854d0e;
+      border-color: #eab308;
+    }
+
+    body.light-mode .search-hit-badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    body.light-mode .picker-box,
+    body.light-mode .form-control,
+    body.light-mode .filter-search-input,
+    body.light-mode .filter-select,
+    body.light-mode .picker-back-btn,
+    body.light-mode .admin-pass-input,
+    body.light-mode .admin-btn,
+    body.light-mode .admin-reply-textarea {
+      background-color: #f9fafb;
+      color: #111827;
+      border-color: #cbd5e1;
+    }
+
+    body.light-mode .entry-note {
+      background-color: rgba(239, 68, 68, 0.06);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #1f2937;
+    }
+
+    body.light-mode .eye-toggle-btn {
+      color: #4b5563;
+    }
+
+    body.light-mode .eye-toggle-btn:hover {
+      color: #111827;
+    }
+
+    body.light-mode .admin-btn.primary {
+      background-color: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    body.light-mode .admin-btn.danger {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    body.light-mode .bio-text,
+    body.light-mode .entry-verse,
+    body.light-mode .entry-verse strong,
+    body.light-mode .detail-block-text,
+    body.light-mode .arg-body,
+    body.light-mode .admin-reply-text,
+    body.light-mode .backup-title,
+    body.light-mode .form-group label {
+      color: #1f2937;
+    }
+
+    body.light-mode .page-title {
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    body.light-mode .chat-fab-dot {
+      border-color: #f4f6f9;
+    }
+
+    body.light-mode .chat-widget {
+      background: #ffffff;
+      border-color: rgba(139, 92, 246, 0.35);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
+    }
+
+    body.light-mode .chat-admin-panel {
+      background-color: #f5f3ff;
+      border-bottom-color: #ddd6fe;
+    }
+
+    body.light-mode .chat-pass-input {
+      background-color: #ffffff;
+      color: #111827;
+      border-color: #c4b5fd;
+    }
+
+    body.light-mode .chat-messages {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.09) 0%, transparent 48%);
+    }
+
+    body.light-mode .chat-bubble {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    body.light-mode .chat-msg-row.mine .chat-bubble {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 100%);
+      border-color: #c4b5fd;
+    }
+
+    body.light-mode .chat-bubble-text {
+      color: #1e293b;
+    }
+
+    body.light-mode .chat-bubble-time,
+    body.light-mode .chat-empty {
+      color: #64748b;
+    }
+
+    body.light-mode .chat-empty {
+      background-color: #ffffff;
+      border-color: #c4b5fd;
+    }
+
+    body.light-mode .chat-emoji-bar,
+    body.light-mode .chat-composer {
+      background-color: #f8fafc;
+      border-top-color: #e2e8f0;
+    }
+
+    body.light-mode .chat-emoji-btn {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+    }
+
+    body.light-mode .chat-nick-input,
+    body.light-mode .chat-msg-input {
+      background-color: #ffffff;
+      color: #111827;
+      border-color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header" id="mainStickyHeader">
+    <div class="header-top-row">
+      <div class="logo" id="logoBtn">DİN<span>ANALİZ</span></div>
+
+      <div class="header-search-wrap" id="homeSearchWrap">
+        <div class="google-search-shell">
+          <div class="google-search-bar">
+            <span class="google-search-icon">🔍</span>
+            <input
+              type="text"
+              id="homeSearchInput"
+              class="google-search-input"
+              placeholder="Ayet, hadis veya argümanlarda ara (ör. namazdan kaçanlar, gayrimüslimler, borç, 5134)..."
+              autocomplete="off"
+            />
+            <button type="button" id="topSearchClearBtn" class="google-search-clear hidden" title="Aramayı temizle">Temizle</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="active-users-btn" id="activeUsersBtn" title="Açık oturum sayısı">
+          <span class="active-dot"></span>
+          <span id="activeUsersText">Aktif: 1 kişi</span>
+        </button>
+        <button class="nav-btn" id="backHadislerBtn">Hadis Başlıkları</button>
+        <button class="nav-btn" id="backAyetlerBtn">Ayet Başlıkları</button>
+        <button class="nav-btn" id="backIslamBtn">İslamiyet</button>
+        <button class="nav-btn" id="homeBtn">Ana Sayfa</button>
+      </div>
+    </div>
+
+    <div class="header-search-dropdown hidden" id="homeSearchDropdown">
+      <div class="header-search-meta">
+        <span id="homeSearchInfo"></span>
+        <span>Eşleşmeler renkli vurgulanır • Ayete tıklayarak incele</span>
+      </div>
+      <div id="homeSearchResults" class="home-search-results"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="homeSection">
+      <div class="theme-toggle-row">
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button">
+          <span class="theme-icon-orb" id="themeIconOrb">☀️</span>
+          <span class="theme-label" id="themeLabel">Sabah Modu</span>
+        </button>
+      </div>
+
+      <div class="hero">
+        <h1>Üç Kutsal Din</h1>
+        <p>İncelemek istediğin dini seç veya üstteki arama motorundan tüm arşivde kelime ara.</p>
+      </div>
+
+      <div class="bio-box">
+        <div class="bio-handle" id="screenName">@thefactsdebate</div>
+        <p class="bio-text" id="bioText">Kutsal metinlerdeki çelişkileri, tartışmalı hükümleri ve dikkat çeken pasajları doğrudan metin üzerinden inceleyen arşiv.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card" onclick="openIslamHub()">
+          <h2>İslamiyet 📖</h2>
+          <p>Ayetler ve Hadisler</p>
+          <span class="go-text">Aç &rarr;</span>
+        </div>
+        <div class="card" onclick="openReligion('hristiyanlik')">
+          <h2>Hristiyanlık ✝️</h2>
+          <p>İncil ve metinler</p>
+          <span class="go-text">Aç &rarr;</span>
+        </div>
+        <div class="card" onclick="openReligion('yahudilik')">
+          <h2>Yahudilik ✡️</h2>
+          <p>Tevrat ve metinler</p>
+          <span class="go-text">Aç &rarr;</span>
+        </div>
+      </div>
+
+      <div class="arg-banner" onclick="openArgumentsPage()">
+        <div>
+          <h2>Argümanlarınız 💬</h2>
+          <p>Sitedeki ayet veya hadislerden birini seç ve kendi karşı argümanını yaz.</p>
+        </div>
+        <span class="go-text" id="argCountBadge">Argüman Yaz &rarr;</span>
+      </div>
+    </section>
+
+    <section id="islamHubSection" class="hidden">
+      <div class="page-title">
+        <h1>İslamiyet 📖</h1>
+        <p>Bir bölüm seç.</p>
+      </div>
+      <div class="grid">
+        <div class="card" onclick="openAyetCategories()">
+          <h2>Ayetler 📜</h2>
+          <p>Konu başlıklarına göre ayetler</p>
+          <span class="go-text">Aç &rarr;</span>
+        </div>
+        <div class="card" onclick="openHadisCategories()">
+          <h2>Hadisler 📚</h2>
+          <p>Konu başlıklarına göre hadisler</p>
+          <span class="go-text">Aç &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ayetCategoriesSection" class="hidden">
+      <div class="page-title">
+        <h1>İslamiyet - Ayet Başlıkları 📜</h1>
+        <p>Başlık seç veya tüm ayetlerde anahtar kelime ara.</p>
+      </div>
+      <div class="filter-toolbar">
+        <input type="text" id="ayetCatSearchInput" class="filter-search-input" placeholder="Başlık, sure veya ayet içinde ara..." />
+        <select id="ayetCatScopeSelect" class="filter-select">
+          <option value="all">Başlık ve Ayetlerde Ara</option>
+          <option value="titles">Sadece Başlıklarda Ara</option>
+        </select>
+        <div class="filter-meta-info" id="ayetCatSearchInfo"></div>
+      </div>
+      <div id="ayetCatSearchResults" class="hidden"></div>
+      <div class="grid" id="ayetCatGrid"></div>
+    </section>
+
+    <section id="hadisCategoriesSection" class="hidden">
+      <div class="page-title">
+        <h1>İslamiyet - Hadis Başlıkları 📚</h1>
+        <p>Başlık seç veya tüm hadislerde numara/kelime ara.</p>
+      </div>
+      <div class="filter-toolbar">
+        <input type="text" id="hadisCatSearchInput" class="filter-search-input" placeholder="Hadis no (ör. 5134), başlık veya metinde ara..." />
+        <select id="hadisCatScopeSelect" class="filter-select">
+          <option value="all">Başlık ve Hadislerde Ara</option>
+          <option value="titles">Sadece Başlıklarda Ara</option>
+        </select>
+        <div class="filter-meta-info" id="hadisCatSearchInfo"></div>
+      </div>
+      <div id="hadisCatSearchResults" class="hidden"></div>
+      <div class="grid" id="hadisCatGrid"></div>
+    </section>
+
+    <section id="contentSection" class="hidden">
+      <div class="page-title">
+        <h1 id="secTitle">Başlık</h1>
+        <p id="secDesc">Açıklama</p>
+      </div>
+      <div class="filter-toolbar">
+        <input type="text" id="contentSearchInput" class="filter-search-input" placeholder="Bu bölümde kelime, kaynak veya not ara..." />
+        <select id="contentNoteFilterSelect" class="filter-select">
+          <option value="all">Tümü</option>
+          <option value="with-note">Analiz/Kaynak Notu Olanlar</option>
+        </select>
+        <div class="filter-meta-info" id="contentSearchInfo"></div>
+      </div>
+      <div id="entriesContainer"></div>
+    </section>
+
+    <!-- Ayet Detay Sayfası -->
+    <section id="verseDetailSection" class="hidden">
+      <div class="page-title">
+        <h1 id="detailVerseTitle">Ayet Başlığı</h1>
+        <p id="detailVerseRef">Kaynak</p>
+      </div>
+
+      <div class="detail-block normal-verse">
+        <h2 class="detail-block-title">1. Ayetin Normal Hali</h2>
+        <p class="detail-block-text" id="detailNormalText"></p>
+      </div>
+
+      <div class="detail-block tabari-box">
+        <h2 class="detail-block-title">2. Taberî Tefsiri</h2>
+        <p class="detail-block-text" id="detailTabariText"></p>
+      </div>
+
+      <div class="detail-block muqatil-box">
+        <h2 class="detail-block-title">3. Mukâtil b. Süleyman Tefsiri</h2>
+        <p class="detail-block-text" id="detailMuqatilText"></p>
+      </div>
+
+      <div class="detail-block source-box">
+        <h2 class="detail-block-title">Kaynak</h2>
+        <p class="detail-block-text" id="detailSourceText"></p>
+      </div>
+
+      <div class="detail-actions-bar">
+        <button type="button" class="admin-btn" id="detailBackBtn">&larr; Geri Dön</button>
+        <button type="button" class="submit-arg-btn" id="detailArgBtn">Bu Ayete Argüman Yaz &rarr;</button>
+      </div>
+    </section>
+
+    <section id="argumentsSection" class="hidden">
+      <div class="page-title">
+        <h1>Argümanlarınız 💬</h1>
+        <p>Adım adım ayet veya hadisi seç, kendi argümanını yaz ve paylaş.</p>
+      </div>
+
+      <div class="admin-bar" data-admin-bar>
+        <span class="admin-status" data-admin-status>Ziyaretçi Modu</span>
+        <div class="admin-login-inline" data-admin-login-form>
+          <div class="password-wrap">
+            <input type="password" class="admin-pass-input" data-admin-pass placeholder="Yönetici şifresi" />
+            <button type="button" class="eye-toggle-btn" data-eye-btn title="Şifreyi göster/gizle">👁️</button>
+          </div>
+          <button type="button" class="admin-btn" data-admin-login-btn>Yönetici Girişi</button>
+        </div>
+        <button type="button" class="admin-btn hidden" data-admin-logout-btn>Çıkış Yap</button>
+      </div>
+
+      <div class="backup-panel hidden" id="adminBackupPanel">
+        <span class="backup-title">Yedekleme (JSON)</span>
+        <div class="backup-actions">
+          <button type="button" class="admin-btn" id="exportJsonBtn">JSON Dışa Aktar</button>
+          <button type="button" class="admin-btn" id="importJsonTriggerBtn">JSON İçe Yükle</button>
+          <input type="file" id="importJsonFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+
+      <div class="arg-form-box">
+        <form id="argumentForm">
+          <div class="form-group">
+            <label>Ayet veya Hadis Seç</label>
+            <div class="picker-box" id="versePickerBox">
+              <div class="picker-top">
+                <span class="picker-crumb" id="pickerCrumb">1. Adım: Din Seç</span>
+                <button type="button" class="picker-back-btn hidden" id="pickerBackBtn">&larr; Geri</button>
+              </div>
+              <div id="pickerContent"></div>
+            </div>
+            <div class="selected-verse-box hidden" id="selectedVerseBox">
+              <span id="selectedVerseText"></span>
+              <button type="button" class="change-verse-btn" id="changeVerseBtn">Değiştir</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="argAuthor">Takma Ad (İsteğe bağlı)</label>
+            <input type="text" id="argAuthor" class="form-control" maxlength="40" placeholder="Anonim" />
+          </div>
+          <div class="form-group">
+            <label for="argText">Karşı Argümanın</label>
+            <textarea id="argText" class="form-control" required placeholder="Seçtiğin metne karşı argümanını buraya yaz..."></textarea>
+          </div>
+          <button type="submit" class="submit-arg-btn">Argümanı Yayınla</button>
+        </form>
+      </div>
+
+      <div class="filter-toolbar">
+        <input type="text" id="argSearchInput" class="filter-search-input" placeholder="Argüman, ayet/hadis veya takma ad ara..." />
+        <select id="argReplyFilterSelect" class="filter-select">
+          <option value="all">Tüm Argümanlar</option>
+          <option value="replied">Yönetici Cevaplı</option>
+          <option value="unreplied">Cevapsız</option>
+        </select>
+        <select id="argSortSelect" class="filter-select">
+          <option value="newest">En Yeni</option>
+          <option value="oldest">En Eski</option>
+        </select>
+        <div class="filter-meta-info" id="argFilterInfo"></div>
+      </div>
+
+      <div id="argumentsList"></div>
+    </section>
+  </div>
+
+  <button type="button" class="chat-fab" id="chatFabBtn" title="Global Sohbet">
+    💬
+    <span class="chat-fab-dot"></span>
+  </button>
+
+  <div class="chat-widget hidden" id="chatWidget">
+    <div class="chat-widget-header">
+      <div>
+        <div class="chat-title-row">
+          <span class="chat-widget-title">Global Sohbet</span>
+          <span class="chat-live-pill"><span class="chat-live-pill-dot"></span>CANLI</span>
+        </div>
+        <div class="chat-widget-sub" id="chatWidgetSub">Herkes burada anlık yazışabilir</div>
+      </div>
+      <div class="chat-header-actions">
+        <button type="button" class="chat-mini-btn" id="chatAdminToggleBtn">Yönetici</button>
+        <button type="button" class="chat-close-btn" id="chatCloseBtn" title="Kapat">&times;</button>
+      </div>
+    </div>
+
+    <div class="chat-admin-panel hidden" id="chatAdminPanel">
+      <div class="chat-admin-row" id="chatAdminLoginRow">
+        <div class="password-wrap">
+          <input type="password" id="chatAdminPass" class="chat-pass-input" placeholder="Şifre" />
+          <button type="button" class="eye-toggle-btn" id="chatEyeBtn" title="Şifreyi göster/gizle">👁️</button>
+        </div>
+        <button type="button" class="chat-mini-btn" id="chatAdminLoginBtn">Giriş</button>
+      </div>
+      <div class="chat-admin-row hidden" id="chatAdminActiveRow">
+        <span style="color:#4ade80;font-weight:bold;">Yönetici Aktif</span>
+        <button type="button" class="chat-mini-btn" id="chatAdminLogoutBtn">Çıkış</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessagesBox"></div>
+
+    <div class="chat-emoji-bar" id="chatEmojiBar">
+      <button type="button" class="chat-emoji-btn" data-emoji="🤷‍♂️">🤷‍♂️</button>
+      <button type="button" class="chat-emoji-btn" data-emoji="⚖️">⚖️</button>
+      <button type="button" class="chat-emoji-btn" data-emoji="🤔">🤔</button>
+      <button type="button" class="chat-emoji-btn" data-emoji="📜">📜</button>
+      <button type="button" class="chat-emoji-btn" data-emoji="💬">💬</button>
+      <button type="button" class="chat-emoji-btn" data-emoji="👏">👏</button>
+    </div>
+
+    <form class="chat-composer" id="widgetChatForm">
+      <input type="text" id="widgetChatNick" class="chat-nick-input" maxlength="30" placeholder="Takma adın (boşsa Anonim)" />
+      <div class="chat-send-row">
+        <input type="text" id="widgetChatInput" class="chat-msg-input" maxlength="400" placeholder="Mesaj yaz..." required />
+        <button type="submit" class="chat-send-btn">Gönder</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const ayetCategories = [
+      {
+        key: "ahlaksiz",
+        title: "Nikâh, Cariye ve Özel Hükümler (+18) 🤷‍♂️",
+        desc: "Erken yaş evliliği, cariye statüsü, çok eşlilik ve peygambere özel kurallar",
+        items: [
+          {
+            id: "ayet_ahzab49_talak4",
+            question: "Âdet görmeyen çocukların iddeti meselesi?",
+            ref: "Ahzâb Suresi 49. Ayet & Talâk Suresi 4. Ayet:",
+            text: "Ahzâb 49: Ey iman edenler! Mümin kadınları nikâhlayıp, sonra onlara dokunmadan (cinsel ilişkide bulunmadan) kendilerini boşadığınızda, onlar üzerinde sizin sayacağınız bir iddet hakkınız yoktur. Bu durumda onlara mut'a verin ve kendilerini güzel bir şekilde bırakın. — Talâk 4: Kadınlarınız içinden âdetten kesilmiş olanlarla, henüz âdet görmeyenler (küçük kız çocukları) hususunda tereddüt ederseniz, onların bekleme süresi üç aydır. Gebe olanların bekleme süresi ise, yüklerini bırakmaları (doğum yapmaları)dır. Kim Allah'tan korkarsa, Allah ona işinde bir kolaylık verir.",
+            note: "Not: Talâk 4'te 'henüz âdet görmeyenler' ifadesinin tefsirlerde küçük yaştaki kız çocuklarına bağlanması, çocuk evliliği tartışmalarının temel noktalarındandır.",
+            tabari: "Taberî tefsirinde Ahzâb 49 için henüz fiilî birleşme gerçekleşmeden boşanan kadına bekleme süresi (iddet) gerekmediği nakledilir. Talâk 4'teki 'henüz âdet görmeyenler' ifadesinde ise yaş küçüklüğü veya âdetinin gecikmesi sebebiyle henüz hayız görmemiş kızların bekleme süresinin üç ay olduğu görüşü rivayetlerle aktarılır.",
+            muqatil: "Mukâtil b. Süleyman (Tefsîr-i Kebîr), Talâk 4'teki 'henüz âdet görmeyenler' ifadesini yaşça küçük olduğu için henüz hayız görmemiş kız çocukları bağlamında ele alır; hüküm ve bekleme süresinin ayette belirtilen şartlara göre belirlendiğini ifade eder.",
+            source: "Kur'ân-ı Kerîm — Ahzâb 33/49 ve Talâk 65/4; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_nisa24",
+            question: "Evli esir kadınların cariye sayılması?",
+            ref: "Nisâ Suresi 24. Ayet:",
+            text: "Sahip olduğunuz cariyeler müstesnâ, evli kadınları nikâhlamanız da size haram kılınmıştır. İşte bütün bunlar, Allah'ın sizin için belirlediği kesin hükümlerdir.",
+            note: "Not: Ayetteki cariye istisnası, savaş esiri/cariye statüsündeki kadınlarla kurulan ilişkilerin normal nikâh yasağının dışında tutulduğunu gösterir.",
+            tabari: "Taberî, nikâhlanılması haram olan kadınlar sayılırken 'sahip olduğunuz cariyeler müstesnâ' istisnasını savaşta ele geçirilen ve kendi memleketlerinde/dâr-ı harpte evli bulunan esir kadınlara dair rivayetlerle açıklar.",
+            muqatil: "Mukâtil b. Süleyman, ayetteki istisnayı savaş esiri olarak ele geçirilen kadınların durumu üzerinden açıklar; mevcut nikâh bağının ve mehir/hüküm şartlarının nasıl uygulanacağına dair erken dönem rivayetlerini zikreder.",
+            source: "Kur'ân-ı Kerîm — Nisâ 4/24; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_nisa3",
+            question: "Dört eş ve cariye sınırı yan yana?",
+            ref: "Nisâ Suresi 3. Ayet:",
+            text: "Eğer (kendileriyle evlendiğiniz takdirde) yetimlerin haklarına riayet edememekten korkarsanız beğendiğiniz (veya size helâl olan) kadınlardan ikişer, üçer, dörder alın. Haksızlık yapmaktan korkarsanız bir tane alın; yahut da sahip olduğunuz (cariyeler) ile yetinin. Bu, adaletten ayrılmamanız için en uygun olanıdır.",
+            note: "Not: Dört nikâhlı eş sınırına ek olarak cariyelerin zikredilmesi, pratikte eş/cariye sayısının dörtle sınırlı kalmadığı tartışmasını doğurur.",
+            tabari: "Taberî, ayetin nüzul sebebini yetim kızların velayet ve haklarıyla ilişkilendirir; nikâhlı eş sayısının iki, üç ve dört olarak sınırlandığını, adalet sağlanamayacağı endişesinde ise tek eş veya sahip olunan cariyelerle yetinilmesinin bildirildiğini nakleder.",
+            muqatil: "Mukâtil b. Süleyman, yetim kızların malları ve evlilik hakları üzerinden başlayan meseleyi anlatır; nikâhlı eş sayısının dörde kadar açılabildiğini, hak gözetilemeyecekse tek eş veya cariyelerle yetinilmesi gerektiğini aktarır.",
+            source: "Kur'ân-ı Kerîm — Nisâ 4/3; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_tahrim5",
+            question: "Eşlere karşı alternatif eş uyarısı?",
+            ref: "Tahrîm Suresi 5. Ayet:",
+            text: "Eğer o sizi boşarsa Rabbi ona, sizden daha iyi, kendini Allah'a veren, inanan, sebatla itaat eden, tövbe eden, ibadet eden, oruç tutan, dul ve bâkire eşler verebilir.",
+            note: "Not: Peygamber eşlerine hitapta başka eşlerin verilebileceğinin söylenmesi, vahyin dönemsel ve kişisel bağlamına işaret eder.",
+            tabari: "Taberî, bu hitabı Nebî'nin hanımlarına yönelik bir uyarı olarak değerlendirir; boşama gerçekleşmesi halinde Allah'ın ona itaatkâr, tövbekâr, ibadet eden, dul ve bâkire eşler lütfedebileceğini ifade eder.",
+            muqatil: "Mukâtil b. Süleyman, ayette sayılan sıfatların (teslimiyet, iman, itaat, tövbe, ibadet, oruç, seyyib/bâkire) anlamlarını tek tek açıklar ve hitabın Peygamber'in eşlerine yönelik olduğunu belirtir.",
+            source: "Kur'ân-ı Kerîm — Tahrîm 66/5; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_ahzab53",
+            question: "Eve giriş, perde ve eşlerle ilgili özel kurallar?",
+            ref: "Ahzâb Suresi 53. Ayet:",
+            text: "Ey iman edenler! Yemek için çağrılmaksızın ve yemeğin pişmesini beklemeksizin Peygamber'in evlerine girmeyin. Çağrıldığınız zaman girin; yemeği yiyince de sohbete dalmadan dağılın. Gerçekten bu davranışınız Peygamber'i rahatsız ediyor, fakat o sizden utanıyor; oysa Allah hakkı söylemekten utanmaz. Onlardan (Peygamber'in hanımlarından) bir şey istediğiniz zaman perde arkasından isteyin. Bu, sizin kalpleriniz için de onların kalpleri için de daha temizdir. Allah'ın Resûlü'nü üzmeniz ve kendisinden sonra onun eşlerini nikâhlamanız asla caiz değildir. Doğrusu bu, Allah katında çok büyük bir günahtır.",
+            note: "Not: Yemek adabından perde arkasından konuşmaya ve vefat sonrası evlilik yasağına uzanan detaylar, metnin özel bir duruma doğrudan müdahale ettiğini gösterir.",
+            tabari: "Taberî, ayetin evlenme/velime veya evdeki misafirlik sırasında uzayan oturmalar üzerine indiğini rivayet eder; izinsiz girmeme, yemek sonrası dağılma, perde arkasından isteme ve vefat sonrası evlenme yasağını ayrıntılı rivayetlerle açıklar.",
+            muqatil: "Mukâtil b. Süleyman, ayetteki edeb kurallarını ve perde hükmünü sahabe rivayetleri çerçevesinde açıklar; peygamber hanımlarının konumuna ve ev içi mahremiyete vurgu yapar.",
+            source: "Kur'ân-ı Kerîm — Ahzâb 33/53; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          }
+        ]
+      },
+      {
+        key: "ganimetci",
+        title: "Cizye ve Borç Ayetleri ⚖️",
+        desc: "Cizye şartı, savaş ve Allah'ın borç istemesi",
+        items: [
+          {
+            id: "ayet_tevbe29",
+            question: "Cizye şartı ve savaş emri?",
+            ref: "Tevbe Suresi 29. Ayet:",
+            text: "Kendilerine Kitap verilenlerden Allah'a ve ahiret gününe inanmayan, Allah ve Resûlünün haram kıldığını haram saymayan ve hak dini kendine din edinmeyenlerle, küçülerek elleriyle cizye verinceye kadar savaşın.",
+            note: "Not: 'An yedin ve hum sâğirûn' ifadesindeki boyun eğme vurgusu, cizyenin yalnızca vergi değil aynı zamanda siyasi tabiilik şartı olduğunu gösterir.",
+            tabari: "Taberî, ayetteki savaş emrini ve cizye şartını Ehl-i kitap bağlamında inceler; 'an yedin' ifadesini elden/peşin veya mal varlığına göre ödeme olarak, 've hum sâğirûn' ifadesini ise İslâm hükmüne boyun eğmiş ve tâbi olmuş halde ödeme olarak açıklar.",
+            muqatil: "Mukâtil b. Süleyman, cizye hükmünün Kitap ehli ile yapılan anlaşma ve boyun eğme şartına bağlı olduğunu belirtir; ayetteki vasıfları ve cizyenin alınma şeklini aktarır.",
+            source: "Kur'ân-ı Kerîm — Tevbe 9/29; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_bakara245",
+            question: "Allah'ın 'güzel borç' çağrısı?",
+            ref: "Bakara Suresi 245. Ayet:",
+            text: "Verdiğinin kat kat fazlasını kendisine ödemesi için Allah'a güzel bir borç (isteyene faizsiz ödünç) verecek yok mu? Darlık veren de bolluk veren de Allah'tır. Sadece O'na döndürüleceksiniz.",
+            note: "Not: Her şeyin sahibi olarak tanımlanan bir yaratıcının 'borç' talep etmesi, yardımlaşmayı teşvik eden güçlü bir mecaz olarak kullanılır.",
+            tabari: "Taberî, 'karz-ı hasen' (güzel borç) ifadesini Allah yolunda ve muhtaçlara gönül hoşluğuyla, başa kakmadan ve gösteriş yapmadan yapılan infak olarak açıklar; karşılığının kat kat verileceğini belirtir.",
+            muqatil: "Mukâtil b. Süleyman, güzel borçtan maksadın yoksullara ve Allah yolunda yapılan harcama (infak) olduğunu ifade eder; rızkın daraltılıp genişletilmesinin Allah'ın elinde olduğunu vurgular.",
+            source: "Kur'ân-ı Kerîm — Bakara 2/245; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          }
+        ]
+      },
+      {
+        key: "adaletsiz",
+        title: "İrade ve Saptırma Çelişkileri 🤔",
+        desc: "Cehennem için yaratma, saptırma ve kader düğümleri",
+        items: [
+          {
+            id: "ayet_araf179",
+            question: "Cehennem için yaratılanlar varsa imtihan nasıl işler?",
+            ref: "A'râf Suresi 179. Ayet:",
+            text: "Andolsun, biz cinler ve insanlardan birçoğunu cehennem için yaratmışızdır. Onların kalpleri vardır, onlarla kavramazlar; gözleri vardır, onlarla görmezler; kulakları vardır, onlarla işitmezler. İşte onlar hayvanlar gibidir; hatta daha da şaşkındırlar. İşte asıl gafiller onlardır.",
+            note: "Not: Daha baştan cehennem için yaratıldığı söylenen kişilerle özgür irade ve imtihan adaleti arasındaki gerilim kelamda öne çıkar.",
+            tabari: "Taberî, ayetteki 'cehennem için yaratma' ve algı organlarının işlevsizliği ifadelerini, hakikati kavrama, ibretle görme ve öğüt dinleme imkânlarını kullanmayan kâfirler bağlamında açıklar; 'daha şaşkın' (edall) ifadesini hayvanlardan bile daha sapkın olma olarak yorumlar.",
+            muqatil: "Mukâtil b. Süleyman, ayetteki cin ve insan topluluklarının hakikati anlamayan ve delillerden yüz çeviren kimseler olduğunu belirtir; gaflet ve sapkınlık vasıflarını açıklar.",
+            source: "Kur'ân-ı Kerîm — A'râf 7/179; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_fatir8",
+            question: "Saptıran ve hidayet veren aynı anda?",
+            ref: "Fâtır Suresi 8. Ayet:",
+            text: "Kötü işi kendisine güzel gösterilip de onu güzel gören kimse (kötülüğü hiç istemeyen kimseye benzer) mi? Allah dilediğini sapıklığa yöneltir, dilediğini doğru yola iletir. O halde onlar için üzülerek kendini helak etme. Allah onların ne yaptıklarını biliyor.",
+            note: "Not: 'Allah dilediğini sapıklığa yöneltir' ifadesi, sapmanın irade mi yoksa ilahi takdir mi olduğu sorusunu gündeme getirir.",
+            tabari: "Taberî, kötü amelinin kendisine süslenip güzel gösterilen kişi ile hidayette olanın bir tutulamayacağını belirtir; dalâlet ve hidayetin Allah'ın meşîeti ve hükmüyle gerçekleştiğine dair rivayetleri aktarır.",
+            muqatil: "Mukâtil b. Süleyman, ameli kendisine güzel görünen kimsenin inkâr ve sapkınlık üzere kalan kişi olduğunu açıklar; Peygamber'e onlar için kendini üzüntüye boğmaması yönündeki hitaba dikkat çeker.",
+            source: "Kur'ân-ı Kerîm — Fâtır 35/8; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_enam55",
+            question: "Ayetlerin açıklığı ve farklı yorumlar?",
+            ref: "En'âm Suresi 55. Ayet:",
+            text: "İşte biz âyetleri böyle ayrıntılı biçimde açıklıyoruz ki suçluların (günahkârların) yolu açıkça ortaya çıksın.",
+            note: "Not: Metinlerin açıkça açıklandığı söylense de aynı ifadelerden farklı mezhep ve görüşlerin zıt sonuçlar çıkarması dikkat çeker.",
+            tabari: "Taberî, ayetlerin tafsil edilmesini (açıkça açıklanmasını) hakkın ve bâtılın, iman ile suçluların tutumunun birbirinden ayrışması ve delillerin netleşmesi olarak açıklar.",
+            muqatil: "Mukâtil b. Süleyman, ayetlerin açıklanmasıyla suçluların/günahkârların tutumunun ve hakikate aykırı yollarının belirgin hale geldiğini ifade eder.",
+            source: "Kur'ân-ı Kerîm — En'âm 6/55; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_nisa78_79",
+            question: "78. ayette 'hepsi Allah'tan', 79. ayette 'nefsinden'?",
+            ref: "Nisâ Suresi 78-79. Ayetler:",
+            text: "Nerede olursanız olun ölüm size ulaşır; sarp ve sağlam kalelerde bile olsanız. Kendilerine bir iyilik dokunsa, “Bu Allah'tandır” derler; başlarına bir kötülük gelince de, “Bu senin yüzündendir” derler. De ki: “Hepsi Allah'tandır.” Bu topluma ne oluyor ki neredeyse hiçbir sözü anlamıyorlar! Sana gelen her iyilik Allah'tandır; sana gelen her kötülük ise kendi nefsindendir. Seni insanlara elçi olarak gönderdik; şahit olarak da Allah yeter.",
+            note: "Not: Peş peşe gelen iki ayette kötülüğün hem 'hepsi Allah'tandır' cümlesine hem de 'kendi nefsindendir' cümlesine bağlanması tutarlılık tartışması yaratır.",
+            tabari: "Taberî, iki ayeti birlikte ele alarak 78. ayetteki 'hepsi Allah'tandır' ifadesini kazâ ve kader/yaratılış cihetiyle, 79. ayetteki 'kendi nefsindendir' ifadesini ise kulun işlediği hata/günah ve karşılığı cihetiyle uzlaştırarak açıklar.",
+            muqatil: "Mukâtil b. Süleyman, münafıkların ve karşıtların bollukta/darlıktaki tavırlarını ele alır; iyiliğin Allah'ın lütfuyla, kötülüğün ise insanın kendi kusur ve amelleri sebebiyle başına geldiğini açıklar.",
+            source: "Kur'ân-ı Kerîm — Nisâ 4/78-79; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_yunus100",
+            question: "İman izne bağlıysa azap nasıl gerekçelendirilir?",
+            ref: "Yûnus Suresi 100. Ayet:",
+            text: "Allah'ın izni olmadıkça hiçbir nefis iman edemez. O, akıllarını kullanmayanların üzerine murdarlık (azap/pislik) verir.",
+            note: "Not: İmanın Allah'ın iznine bağlı olması ile akıl yürütmeyenlerin cezalandırılması birlikte okunduğunda sorumluluk sınırı tartışmalı hale gelir.",
+            tabari: "Taberî, 'Allah'ın izni olmadıkça' ifadesini iradesi, dilemesi ve hükmü olmaksızın şeklinde açıklar; 'rics' (murdarlık/azap) ifadesini ise delilleri düşünüp akletmeyenlere verilen ceza olarak yorumlar.",
+            muqatil: "Mukâtil b. Süleyman, ayetteki 'rics' kavramını azap ve gazap karşılığı olarak kullanır; akıllarını işletmeyenlerin bu akıbete uğradığını belirtir.",
+            source: "Kur'ân-ı Kerîm — Yûnus 10/100; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_tevbe51",
+            question: "Yazılanın dışına çıkılmıyorsa seçim nerede?",
+            ref: "Tevbe Suresi 51. Ayet:",
+            text: "De ki: “Allah'ın bizim için yazdığından başkası bize asla erişmez. O bizim mevlâmızdır. İnananlar yalnız Allah'a tevekkül etsinler.”",
+            note: "Not: Önceden yazılanın dışında hiçbir şeyin ulaşmayacağı vurgusu, kader ile insan seçimi arasındaki dengeyi sorgulatır.",
+            tabari: "Taberî, 'Allah'ın bizim için yazdığı' ifadesini Levh-i Mahfuz'da ve ilahi bilgide takdir edilmiş olan olarak açıklar; müminlerin dayanacakları merciin Allah olduğunu vurgular.",
+            muqatil: "Mukâtil b. Süleyman, başına gelen her şeyin Allah'ın yazdığı/takdir ettiği ölçüde gerçekleştiğini belirtir; tevekkülün yalnız O'na yönelmek olduğunu ifade eder.",
+            source: "Kur'ân-ı Kerîm — Tevbe 9/51; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          }
+        ]
+      },
+      {
+        key: "tepkili",
+        title: "Sert Çıkışlı ve Tartışmalı Ayetler ⚡",
+        desc: "Sert hitaplar, karşılıklar ve dikkat çeken pasajlar",
+        items: [
+          {
+            id: "ayet_munafikun4",
+            question: "Ayet içinde beddua/kahır ifadesi?",
+            ref: "Münafikun Suresi 4. Ayet:",
+            text: "Onları gördüğün zaman kalıpları hoşuna gider. Konuşurlarsa sözlerine kulak verirsin. Onlar sanki duvara dayanmış kütükler gibidirler. Her gürültüyü kendi aleyhlerine sanırlar. Onlar düşmandır, onlardan sakın. Allah onları kahretsin! Nasıl da (haktan) çevriliyorlar!",
+            note: "Not: 'Kâtelehumullâh' ifadesi, ilahi hitapta sert beddua/lanet üslubunun kullanıldığı örneklerdendir.",
+            tabari: "Taberî, münafıkların dış görünüşlerinin ve hitabetlerinin etkileyiciliğini, buna karşın kalplerinin imandan yoksunluğunu anlatır; 'kâtelehumullâh' ifadesini 'Allah onlara lanet etsin / onları helak etsin' anlamıyla açıklar.",
+            muqatil: "Mukâtil b. Süleyman, münafıkların gösterişli hallerini ve 'duvara dayalı kütükler' benzetmesini açıklar; hakikatten nasıl yüz çevirdiklerini ve onlardan sakınılması gerektiğini aktarır.",
+            source: "Kur'ân-ı Kerîm — Münâfikûn 63/4; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_enbiya37",
+            question: "Aceleci yaratılan insana acele etmeme uyarısı?",
+            ref: "Enbiyâ Suresi 37. Ayet:",
+            text: "İnsan, aceleci (bir tabiatta) yaratılmıştır. Size âyetlerimi göstereceğim; benden acele istemeyin.",
+            note: "Not: Aceleci tabiatta yaratıldığı söylenen insandan aceleci olmaması istenmesi, yaratılış özelliği ile beklenti arasındaki gerilimi gösterir.",
+            tabari: "Taberî, insanın aceleciliğini, azap veya mucize/vaat edilen şeylerin hemen gerçekleşmesini isteme eğilimi üzerinden açıklar; ayetlerin zamanı geldiğinde mutlaka ortaya çıkacağını belirtir.",
+            muqatil: "Mukâtil b. Süleyman, 'aceleci yaratılma' ifadesini insanın sabırsız ve aceleci tabiatı bağlamında ele alır; ilahi vaadin aceleyle öne çekilemeyeceğini ifade eder.",
+            source: "Kur'ân-ı Kerîm — Enbiyâ 21/37; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_tekvir22",
+            question: "'Mecnun' iddiasına doğrudan karşılık?",
+            ref: "Tekvîr Suresi 22. Ayet:",
+            text: "Arkadaşınız (Muhammed) de mecnun değildir.",
+            note: "Not: Karşıtların yönelttiği suçlamaya doğrudan reddiye niteliğinde cevap verilir.",
+            tabari: "Taberî, 'arkadaşınız' hitabının Kureyş müşriklerine yönelik olduğunu, yıllardır tanıdıkları ve doğruluk/akıl sağlığını bildikleri Muhammed'e 'mecnun' denmesinin asılsızlığının vurgulandığını açıklar.",
+            muqatil: "Mukâtil b. Süleyman, muhatapların müşrikler olduğunu belirtir; arkadaşınız dedikleri kişinin deli/mecnun olmadığını, kendisine vahiy verildiğini ifade eder.",
+            source: "Kur'ân-ı Kerîm — Tekvîr 81/22; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_alak15_18",
+            question: "Perçemden sürükleme ve zebani uyarısı?",
+            ref: "Alak Suresi 15-18. Ayetler:",
+            text: "Hayır hayır! Eğer vazgeçmezse mutlaka onu perçeminden yakalayıp sürükleriz! O yalancı, günahkâr perçeminden! O, hemen gidip meclisini (kendi taraftarlarını) çağırsın. Biz de zebânîleri çağıracağız!",
+            note: "Not: Karşı çıkan kişiye perçemden yakalama ve zebani çağırma şeklinde sert karşılık verilmesi polemik dilini yansıtır.",
+            tabari: "Taberî, bu tehditlerin namazı/ibadeti engellemeye kalkışan kişi (rivayetlerde Ebû Cehil) hakkında indiğini nakleder; perçemden tutulup azaba sürüklenmeyi ve zebanilerin çağrılmasını açıklar.",
+            muqatil: "Mukâtil b. Süleyman, ayetlerdeki sert uyarının Peygamber'e karşı çıkan ve yalanlayan kişiye yönelik olduğunu belirtir; zebanilerin azap melekleri olduğunu ifade eder.",
+            source: "Kur'ân-ı Kerîm — Alak 96/15-18; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          },
+          {
+            id: "ayet_enam38",
+            question: "Hayvanların ve kuşların da topluluk sayılması?",
+            ref: "En'âm Suresi 38. Ayet:",
+            text: "Yeryüzünde yürüyen hayvanlar ve (gökyüzünde) iki kanadıyla uçan kuşlardan ne varsa hepsi ancak sizin gibi topluluklardır. Biz o kitapta hiçbir şeyi eksik bırakmadık. Nihayet (hepsi) toplanıp Rablerinin huzuruna getirilecekler.",
+            note: "Not: Hayvan ve kuşların da insanlar gibi topluluk sayılıp toplanma/hesap anlatısına dahil edilmesi dikkat çeker.",
+            tabari: "Taberî, hayvanların ve kuşların türleri ve yaratılış düzenleri bakımından insanlar gibi 'ümmet' (topluluk) sayıldığını, ilahi ilimde ve Levh-i Mahfuz'da hiçbir şeyin eksik bırakılmadığını açıklar.",
+            muqatil: "Mukâtil b. Süleyman, yeryüzündeki canlıların ve kuşların kendi cinsleri içinde topluluklar oluşturduğunu ve kıyamet/hüküm gününde toplanacaklarını belirtir.",
+            source: "Kur'ân-ı Kerîm — En'âm 6/38; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          }
+        ]
+      },
+      {
+        key: "hakaret",
+        title: "Namazdan Kaçanlar ve Gayrimüslimler 🗣️",
+        desc: "Müddessir 43-51: Namazdan kaçanlar ve gayrimüslimlere yönelik sert benzetmeler",
+        items: [
+          {
+            id: "ayet_mudessir43_51",
+            question: "Namazdan kaçanlar ve gayrimüslimler (Müddessir 43-51)?",
+            ref: "Müddessir Suresi 43-51. Ayetler:",
+            text: "Onlar da şöyle cevap verirler: “Biz namaz kılanlardan değildik.” “Fakirleri, yoksulları doyurmazdık.” “Boş şeylere dalanlarla birlikte biz de dünyanın aldatıcı zevklerine dalar giderdik.” “Hesap ve ceza gününü yalanlardık.” “Böyle gaflet içinde yaşayıp giderken kaçınılması mümkün olmayan ölüm gerçeği geldi çattı.” Böyle iken onlara ne oluyor ki âdeta aslandan ürküp kaçan yaban eşekleri gibi öğütten yüz çevirip kaçıyorlar!",
+            note: "Not (Namazdan kaçanlar ve gayrimüslimler): Pasajda namazdan kaçanların ve hesap/ceza gününü yalanlayan gayrimüslimlerin aslandan kaçan yaban eşeklerine benzetilmesi dikkat çeker.",
+            tabari: "Taberî, Sekar'a giren suçluların (namaz kılmayanlar, yoksulu doyurmayanlar, bâtıla dalanlar ve ceza gününü yalanlayanlar) durumunu rivayetlerle açıklar; öğütten kaçmalarını aslandan ürküp kaçan yaban eşeklerine benzetilmesini Kur'an/öğütten kaçışın çarpıcı tasviri olarak yorumlar.",
+            muqatil: "Mukâtil b. Süleyman (Tefsîr-i Kebîr), ayetlerdeki günahkârların ve inkârcıların Sekar'a sürüklenme sebeplerini tek tek sıralar; namazı terk etme, yoksulu gözetmeme ve inkâr tutumunun ardından öğütten kaçmalarını yaban eşekleri benzetmesiyle açıklar.",
+            source: "Kur'ân-ı Kerîm — Müddessir 74/43-51; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr."
+          }
+        ]
+      }
+    ];
+
+    const hadisCategories = [
+      {
+        key: "evlilik_ve_aile",
+        title: "Evlilik ve Eş Rivayetleri (+18) 💍",
+        desc: "Âişe'nin salıncak sahnesi, yaşı ve yatak çağrısı hadisleri",
+        items: [
+          {
+            question: "Âişe'nin salıncakta sallanması ve 9 yaşında evliliği?",
+            ref: "Buhârî 5134 & 3894:",
+            text: "Âişe'nin rivayetine göre Muhammed kendisiyle altı yaşındayken nikâhlanmış, dokuz yaşındayken evliliği fiilen gerçekleştirmiştir. Buhârî 3894'te Âişe, kız arkadaşlarıyla salıncakta sallanıp oynarken annesi Ümmü Rûmân'ın gelip elinden tutarak onu indirdiğini, kapının önünde nefesini düzeltene kadar beklediğini ve ardından kendisini hazırlayıp Muhammed'in yanına götürdüğünü anlatır.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 5134 ve 3894. Anlatıcı Âişe; annesi Ümmü Rûmân onu salıncaktan alıp hazırlıyor; karşı taraf Muhammed. Salıncakta oynayan bir çocuğun bu aşamada evliliğe hazırlanması, 9 yaş bilgisini güçlendiren temel detaydır."
+          },
+          {
+            question: "Yatağa çağrıyı reddeden kadına sabaha kadar lanet?",
+            ref: "Buhârî 5193:",
+            text: "Ebû Hüreyre'den nakledildiğine göre Muhammed şöyle demiştir: “Erkek hanımını yatağına çağırır da kadın gelmekten kaçınırsa, sabaha kadar melekler ona lanet eder.”",
+            note: "Kim söylüyor / kaynak notu: Sahih-i Buhârî 5193. Rivayeti aktaran Ebû Hüreyre, sözü söyleyen olarak aktarılan kişi Muhammed, çağrıda bulunan erkek, çağrıyı reddeden eş ise kadındır."
+          }
+        ]
+      },
+      {
+        key: "ibadet_inanc_ve_hukuk",
+        title: "İman, Kadın ve Hukuk Hadisleri ⚖️",
+        desc: "İmanın şartı tartışması, kadınların durumu, visal orucu, borç ve mürted hükmü",
+        items: [
+          {
+            question: "İmanın şartı 6 mı 7 mi? Peygamberi herkesin üstünde sevme şartı?",
+            ref: "Buhârî 15:",
+            text: "Enes b. Mâlik'in rivayetine göre Muhammed şöyle demiştir: “Hiçbiriniz, beni babasından, çocuğundan ve bütün insanlardan daha fazla sevmedikçe gerçek imana ermiş olmaz.”",
+            note: "Kim söylüyor / değerlendirme: Sahih-i Buhârî 15. Rivayeti aktaran Enes, sözü söyleyen Muhammed. İmanın şartı 6 mı 7 mi tartışmasında, bu hadis imanın ölçüsünü peygamber sevgisine bağlamasıyla öne çıkar."
+          },
+          {
+            question: "Kadınlara 'aklen eksik' denilmesi ve bayram hutbesi?",
+            ref: "Buhârî 304:",
+            text: "Ebû Saîd el-Hudrî'nin rivayetine göre Muhammed bayram namazında kadınların yanından geçerken onlara sadaka vermelerini söylemiş, cehennem ehlinin çoğunun kadınlar olduğunu belirtmiş ve kadınlara yönelik olarak 'aklen eksik' olduklarını; bunu da iki kadının şahitliğinin bir erkeğin şahitliğine denk olması ve âdet döneminde namaz/oruç kılınmamasıyla gerekçelendirmiştir.",
+            note: "Kim söylüyor / kaynak notu: Sahih-i Buhârî 304. Rivayeti aktaran Ebû Saîd el-Hudrî, sözü söyleyen ve kadınlara 'aklen eksik' diyen kişi Muhammed, muhatapları ise bayramdaki kadınlardır."
+          },
+          {
+            question: "Visal orucunu başkasına yasaklayıp kendisinin tutması?",
+            ref: "Buhârî 1962:",
+            text: "Abdullah b. Ömer'in rivayetine göre Muhammed ara vermeden (visal) oruç tutmayı yasaklamıştır. Kendisinin de tuttuğu sorulunca Muhammed, “Ben sizin gibi değilim; bana Allah yedirip içiriyor” demiştir.",
+            note: "Kim söylüyor / kaynak notu: Sahih-i Buhârî 1962. Rivayeti aktaran İbn Ömer; yasağı koyan ve kendi istisnasını 'bana Allah yedirip içiriyor' diyerek açıklayan kişi Muhammed'dir."
+          },
+          {
+            question: "Borçlu ölünün cenaze namazını kılmayan kişi Muhammed?",
+            ref: "Buhârî 2295:",
+            text: "Seleme b. Ekva'nın rivayetine göre, cenaze namazı kıldırılması için getirilen bir ölünün borcu olup olmadığı sorulmuş; borcunun olduğu anlaşılınca Muhammed onun cenaze namazını kılmamış, borcu olmadığı söylenen kişinin cenaze namazını ise kıldırmıştır.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 2295. Rivayeti aktaran Seleme b. Ekva; borçlu ölünün cenaze namazını kılmayan kişi doğrudan Muhammed'dir."
+          },
+          {
+            question: "Din değiştirenin öldürülmesi rivayeti?",
+            ref: "Buhârî 6922:",
+            text: "Ebû Mûsâ el-Eş'arî ile Muâz b. Cebel'in Yemen'deki karşılaşmasında yanında zincire bağlı bir adam görülmüş; Yahudi iken Müslüman olup tekrar Yahudiliğe dönen bu kişinin, Muhammed'in hükmü gereği öldürülmeden oturmayacakları ifade edilmiştir.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 6922. Olayı aktaran Ebû Mûsâ el-Eş'arî; Yemen'de Muâz b. Cebel ile birlikte bulunan ve öldürülme hükmünü uygulayan taraf sahabiler, dayanak ise Muhammed'in hükmüdür."
+          }
+        ]
+      },
+      {
+        key: "anlatilar_ve_gundelik_hayat",
+        title: "Garip ve Tartışmalı Rivayetler 🤷‍♂️",
+        desc: "Mescitte idrar, göğüs açma, şeytanla karşılaşma, ölüm meleği, baskın, kıble ve köpekler",
+        items: [
+          {
+            question: "Mescitte işeyen bedeviye müdahale etmeyen kişi Muhammed?",
+            ref: "Buhârî 219:",
+            text: "Enes b. Mâlik'in rivayetine göre bir bedevî mescidin içinde idrarını yaparken halk ona çıkışmak istemiş; ancak Muhammed bedevînin işini bitirmesine izin vermiş ve ardından oraya su dökülmesini söylemiştir.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 219. İdrar yapan kişi bir bedevî, çıkışmak isteyenler halk, müdahaleyi durdurup su döktüren kişi ise Muhammed'dir."
+          },
+          {
+            question: "Mekke'de çatının açılması ve göğsün yıkanması?",
+            ref: "Buhârî 349:",
+            text: "Ebû Zer'in rivayetine göre Muhammed, Mekke'deyken evinin çatısının açıldığını, Cebrâil'in inip kendi göğsünü açtığını, zemzem suyuyla yıkadığını ve hikmet ile iman dolu altın bir leğeni içine boşaltıp kapattığını anlatmıştır.",
+            note: "Kim anlatıyor / kaynak notu: Sahih-i Buhârî 349. Rivayeti aktaran Ebû Zer, olayı kendi başından geçmiş gibi anlatan kişi Muhammed, işlemi yapan ise Cebrâil'dir."
+          },
+          {
+            question: "Namazda çıkan şeytanı direğe bağlamayı düşünen Muhammed?",
+            ref: "Buhârî 1210:",
+            text: "Ebû Hüreyre'nin rivayetine göre Muhammed, namaz kılarken şeytanın namazını bozmak için karşısına çıktığını, kendisinin ona üstün gelip boğazını sıktığını ve onu mescidin direklerinden birine bağlamayı düşündüğünü anlatmıştır.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 1210. Rivayeti aktaran Ebû Hüreyre; şeytanla karşılaşan ve onu direğe bağlamayı düşünen kişi Muhammed'dir."
+          },
+          {
+            question: "Mûsâ'nın ölüm meleğinin gözünü çıkarması?",
+            ref: "Buhârî 1339:",
+            text: "Ebû Hüreyre'nin rivayetine göre ölüm meleği Mûsâ'ya gönderilmiş, Mûsâ da meleğe vurarak gözünü çıkarmıştır. Melek Rabbine dönüp durumunu bildirince, “Kuluma git ve ona de ki: Hayat mı istiyorsun? Eğer hayat istiyorsan elini bir öküzün sırtına koy...” buyurulmuştur.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 1339. Rivayeti aktaran Ebû Hüreyre; gözü çıkarılan ölüm meleği, vuran kişi Mûsâ, geri gönderen ise Allah'tır."
+          },
+          {
+            question: "Benî Mustalik'e habersiz baskın düzenleyen Muhammed?",
+            ref: "Buhârî 2541:",
+            text: "Nâfi'nin rivayetine göre Muhammed, Benî Mustalik kabilesine onlar gafletteyken ve hayvanları sulanırken habersiz baskın düzenlemiştir.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 2541. Rivayeti aktaran Nâfi; baskını düzenleyen Muhammed, baskına uğrayan taraf ise Benî Mustalik kabilesidir."
+          },
+          {
+            question: "Damda kıbleye sırt dönüp hacet gideren Muhammed?",
+            ref: "Buhârî 3102:",
+            text: "Abdullah b. Ömer'in rivayetine göre İbn Ömer, Hafsa'nın evinin damına çıktığında Muhammed'i kıbleye sırtını dönmüş ve Şam yönüne dönük halde hacet giderirken görmüştür.",
+            note: "Kim ne yapıyor / kaynak notu: Sahih-i Buhârî 3102. Damda gören kişi Abdullah b. Ömer, kıbleye sırtını dönmüş halde görülen kişi ise Muhammed'dir."
+          },
+          {
+            question: "Köpeklerin öldürülmesini emreden kişi Muhammed?",
+            ref: "Buhârî 3323:",
+            text: "Abdullah b. Ömer'in rivayetine göre Muhammed köpeklerin öldürülmesini emretmiştir.",
+            note: "Kim söylüyor / kaynak notu: Sahih-i Buhârî 3323. Rivayeti aktaran İbn Ömer, öldürülme emrini veren kişi Muhammed'dir."
+          }
+        ]
+      }
+    ];
+
+    const otherData = {
+      hristiyanlik: {
+        title: "Hristiyanlık ✝️",
+        desc: "İçerikler burada listelenecek.",
+        items: []
+      },
+      yahudilik: {
+        title: "Yahudilik ✡️",
+        desc: "İçerikler burada listelenecek.",
+        items: []
+      }
+    };
+
+    const homeSection = document.getElementById("homeSection");
+    const islamHubSection = document.getElementById("islamHubSection");
+    const ayetCategoriesSection = document.getElementById("ayetCategoriesSection");
+    const hadisCategoriesSection = document.getElementById("hadisCategoriesSection");
+    const contentSection = document.getElementById("contentSection");
+    const verseDetailSection = document.getElementById("verseDetailSection");
+    const argumentsSection = document.getElementById("argumentsSection");
+
+    const detailVerseTitle = document.getElementById("detailVerseTitle");
+    const detailVerseRef = document.getElementById("detailVerseRef");
+    const detailNormalText = document.getElementById("detailNormalText");
+    const detailTabariText = document.getElementById("detailTabariText");
+    const detailMuqatilText = document.getElementById("detailMuqatilText");
+    const detailSourceText = document.getElementById("detailSourceText");
+    const detailBackBtn = document.getElementById("detailBackBtn");
+    const detailArgBtn = document.getElementById("detailArgBtn");
+
+    let activeDetailItem = null;
+    let detailReturnHandler = showHome;
+
+    const homeBtn = document.getElementById("homeBtn");
+    const backIslamBtn = document.getElementById("backIslamBtn");
+    const backAyetlerBtn = document.getElementById("backAyetlerBtn");
+    const backHadislerBtn = document.getElementById("backHadislerBtn");
+    const logoBtn = document.getElementById("logoBtn");
+    const activeUsersBtn = document.getElementById("activeUsersBtn");
+    const activeUsersText = document.getElementById("activeUsersText");
+
+    const homeSearchWrap = document.getElementById("homeSearchWrap");
+    const homeSearchDropdown = document.getElementById("homeSearchDropdown");
+    const homeSearchInput = document.getElementById("homeSearchInput");
+    const topSearchClearBtn = document.getElementById("topSearchClearBtn");
+    const homeSearchInfo = document.getElementById("homeSearchInfo");
+    const homeSearchResults = document.getElementById("homeSearchResults");
+
+    const ayetCatSearchInput = document.getElementById("ayetCatSearchInput");
+    const ayetCatScopeSelect = document.getElementById("ayetCatScopeSelect");
+    const ayetCatSearchInfo = document.getElementById("ayetCatSearchInfo");
+    const ayetCatSearchResults = document.getElementById("ayetCatSearchResults");
+
+    const hadisCatSearchInput = document.getElementById("hadisCatSearchInput");
+    const hadisCatScopeSelect = document.getElementById("hadisCatScopeSelect");
+    const hadisCatSearchInfo = document.getElementById("hadisCatSearchInfo");
+    const hadisCatSearchResults = document.getElementById("hadisCatSearchResults");
+
+    const contentSearchInput = document.getElementById("contentSearchInput");
+    const contentNoteFilterSelect = document.getElementById("contentNoteFilterSelect");
+    const contentSearchInfo = document.getElementById("contentSearchInfo");
+
+    const argSearchInput = document.getElementById("argSearchInput");
+    const argReplyFilterSelect = document.getElementById("argReplyFilterSelect");
+    const argSortSelect = document.getElementById("argSortSelect");
+    const argFilterInfo = document.getElementById("argFilterInfo");
+
+    const adminBackupPanel = document.getElementById("adminBackupPanel");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const importJsonTriggerBtn = document.getElementById("importJsonTriggerBtn");
+    const importJsonFileInput = document.getElementById("importJsonFileInput");
+
+    let activeContentItems = [];
+    let currentHighlightQuery = "";
+
+    function findAyetById(id) {
+      for (let i = 0; i < ayetCategories.length; i++) {
+        const cat = ayetCategories[i];
+        for (let j = 0; j < cat.items.length; j++) {
+          if (cat.items[j].id === id) {
+            return { cat: cat, item: cat.items[j] };
+          }
+        }
+      }
+      return null;
+    }
+
+    function openVerseDetail(id, returnFn) {
+      const found = findAyetById(id);
+      if (!found) return;
+
+      activeDetailItem = found.item;
+      detailReturnHandler = typeof returnFn === "function" ? returnFn : showHome;
+
+      hideAll();
+      homeSearchDropdown.classList.add("hidden");
+
+      const cleanRef = (found.item.ref || "").replace(/:$/, "");
+      detailVerseTitle.textContent = found.item.question || "Ayet İncelemesi";
+      detailVerseRef.textContent = (cleanRef ? cleanRef + " • " : "") + found.cat.title;
+
+      detailNormalText.textContent =
+        (cleanRef ? cleanRef + ": " : "") +
+        (found.item.text || "") +
+        (found.item.note ? "
+
+" + found.item.note : "");
+
+      detailTabariText.textContent =
+        found.item.tabari ||
+        "Taberî tefsirinde bu pasaj ilgili sure/ayet bağlamı ve sahabe/tâbiîn rivayetleri ışığında değerlendirilir.";
+
+      detailMuqatilText.textContent =
+        found.item.muqatil ||
+        "Mukâtil b. Süleyman tefsirinde (Tefsîr-i Kebîr) ayetin kelime anlamları ve nüzul bağlamı özetlenir.";
+
+      detailSourceText.textContent =
+        found.item.source ||
+        "Kur'ân-ı Kerîm; İbn Cerîr et-Taberî, Câmiu'l-Beyân; Mukâtil b. Süleyman, Tefsîr-i Kebîr.";
+
+      verseDetailSection.classList.remove("hidden");
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    detailBackBtn.addEventListener("click", function () {
+      detailReturnHandler();
+    });
+
+    detailArgBtn.addEventListener("click", function () {
+      if (!activeDetailItem) {
+        openArgumentsPage();
+        return;
+      }
+      const cleanRef = (activeDetailItem.ref || "").replace(/:$/, "");
+      const label = cleanRef + " — " + (activeDetailItem.question || "");
+      openArgumentsPage();
+      setSelectedVerse(label);
+    });
+
+    const ACTIVE_SESSIONS_KEY = "dinAnalizActiveSessions_v1";
+    const SESSION_TTL_MS = 12000;
+    let mySessionId = "sess_" + Math.random().toString(36).slice(2, 10);
+
+    function updateActiveSessions() {
+      const now = Date.now();
+      let map = {};
+      try {
+        const raw = localStorage.getItem(ACTIVE_SESSIONS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        if (parsed && typeof parsed === "object") map = parsed;
+      } catch (e) {}
+
+      map[mySessionId] = now;
+      const cleaned = {};
+      Object.keys(map).forEach(function (id) {
+        if (now - Number(map[id] || 0) <= SESSION_TTL_MS) {
+          cleaned[id] = Number(map[id]);
+        }
+      });
+
+      try {
+        localStorage.setItem(ACTIVE_SESSIONS_KEY, JSON.stringify(cleaned));
+      } catch (e) {}
+
+      const count = Math.max(1, Object.keys(cleaned).length);
+      activeUsersText.textContent = "Aktif: " + count + " kişi";
+    }
+
+    function removeMySession() {
+      try {
+        const raw = localStorage.getItem(ACTIVE_SESSIONS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        if (parsed && typeof parsed === "object") {
+          delete parsed[mySessionId];
+          localStorage.setItem(ACTIVE_SESSIONS_KEY, JSON.stringify(parsed));
+        }
+      } catch (e) {}
+    }
+
+    activeUsersBtn.addEventListener("click", function () {
+      updateActiveSessions();
+      alert(activeUsersText.textContent + " (aynı tarayıcıda açık aktif oturumlar sayılır; sunucu/canlı servis bağlandığında gerçek zamanlı tüm ziyaretçileri gösterir).");
+    });
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === ACTIVE_SESSIONS_KEY) {
+        updateActiveSessions();
+      }
+    });
+    window.addEventListener("beforeunload", removeMySession);
+    updateActiveSessions();
+    setInterval(updateActiveSessions, 4000);
+
+    function escapeRegex(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\]/g, "\$&");
+    }
+
+    function highlightText(rawText, query) {
+      const safe = escapeHtml(rawText || "");
+      const q = String(query || "").trim();
+      if (!q) return safe;
+      try {
+        const re = new RegExp("(" + escapeRegex(escapeHtml(q)) + ")", "gi");
+        return safe.replace(re, '<mark class="search-hl">$1</mark>');
+      } catch (e) {
+        return safe;
+      }
+    }
+
+    function detectMatchLocations(fields, query) {
+      const q = String(query || "").trim().toLowerCase();
+      if (!q) return [];
+      const locs = [];
+      fields.forEach(function (f) {
+        if (f.value && String(f.value).toLowerCase().indexOf(q) !== -1) {
+          locs.push(f.label);
+        }
+      });
+      return locs;
+    }
+
+    function hideAll() {
+      homeSection.classList.add("hidden");
+      homeSearchWrap.classList.add("hidden");
+      homeSearchDropdown.classList.add("hidden");
+      islamHubSection.classList.add("hidden");
+      ayetCategoriesSection.classList.add("hidden");
+      hadisCategoriesSection.classList.add("hidden");
+      contentSection.classList.add("hidden");
+      verseDetailSection.classList.add("hidden");
+      argumentsSection.classList.add("hidden");
+      homeBtn.style.display = "none";
+      backIslamBtn.style.display = "none";
+      backAyetlerBtn.style.display = "none";
+      backHadislerBtn.style.display = "none";
+    }
+
+    function showHome() {
+      hideAll();
+      homeSection.classList.remove("hidden");
+      homeSearchWrap.classList.remove("hidden");
+      updateArgCountBadge();
+      renderHomeSearch();
+      window.scrollTo(0, 0);
+    }
+
+    function openIslamHub() {
+      hideAll();
+      islamHubSection.classList.remove("hidden");
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    function renderHomeSearch() {
+      const rawQ = (homeSearchInput.value || "").trim();
+      const q = rawQ.toLowerCase();
+
+      topSearchClearBtn.classList.toggle("hidden", !rawQ);
+
+      if (!q || homeSearchWrap.classList.contains("hidden")) {
+        homeSearchDropdown.classList.add("hidden");
+        homeSearchResults.innerHTML = "";
+        homeSearchInfo.textContent = "";
+        return;
+      }
+
+      const results = [];
+
+      ayetCategories.forEach(function (cat) {
+        cat.items.forEach(function (item) {
+          const locs = detectMatchLocations([
+            { label: "Başlık", value: cat.title },
+            { label: "Soru", value: item.question },
+            { label: "Kaynak", value: item.ref },
+            { label: "Ayet Metni", value: item.text },
+            { label: "Not", value: item.note },
+            { label: "Taberî", value: item.tabari },
+            { label: "Mukâtil", value: item.muqatil }
+          ], q);
+          if (locs.length > 0) {
+            results.push({
+              type: "ayet",
+              ayetId: item.id,
+              typeLabel: "Ayet • " + cat.title,
+              locs: locs,
+              title: item.question,
+              ref: item.ref,
+              body: item.text,
+              note: item.note
+            });
+          }
+        });
+      });
+
+      hadisCategories.forEach(function (cat) {
+        cat.items.forEach(function (item) {
+          const locs = detectMatchLocations([
+            { label: "Başlık", value: cat.title },
+            { label: "Soru", value: item.question },
+            { label: "Hadis No/Kaynak", value: item.ref },
+            { label: "Hadis Metni", value: item.text },
+            { label: "Kaynak Notu", value: item.note }
+          ], q);
+          if (locs.length > 0) {
+            results.push({
+              type: "hadis",
+              typeLabel: "Hadis • " + cat.title,
+              locs: locs,
+              title: item.question,
+              ref: item.ref,
+              body: item.text,
+              note: item.note
+            });
+          }
+        });
+      });
+
+      loadArguments().forEach(function (arg) {
+        const locs = detectMatchLocations([
+          { label: "Seçilen Metin", value: arg.verse },
+          { label: "Takma Ad", value: arg.author },
+          { label: "Argüman", value: arg.text },
+          { label: "Yönetici Cevabı", value: arg.adminReply && arg.adminReply.text }
+        ], q);
+        if (locs.length > 0) {
+          results.push({
+            type: "arg",
+            typeLabel: "Argüman (" + (arg.author || "Anonim") + ")",
+            locs: locs,
+            title: arg.verse,
+            ref: arg.date || "",
+            body: arg.text,
+            note: (arg.adminReply && arg.adminReply.text) ? ("Yönetici cevabı: " + arg.adminReply.text) : ""
+          });
+        }
+      });
+
+      homeSearchDropdown.classList.remove("hidden");
+      homeSearchInfo.textContent = '"' + rawQ + '" için ' + results.length + " sonuç bulundu";
+
+      if (results.length === 0) {
+        homeSearchResults.innerHTML = '<div class="empty">"' + escapeHtml(rawQ) + '" kelimesine ait kayıt bulunamadı.</div>';
+        return;
+      }
+
+      homeSearchResults.innerHTML = results.map(function (r) {
+        const isAyet = r.type === "ayet" && r.ayetId;
+        const clickAttr = isAyet
+          ? ' data-open-ayet="' + escapeHtml(r.ayetId) + '"'
+          : '';
+        const clickableCls = isAyet ? ' clickable-entry' : '';
+        return (
+          '<div class="entry' + clickableCls + '"' + clickAttr + '>' +
+            '<div style="margin-bottom:8px;">' +
+              '<span class="arg-verse-tag" style="margin-bottom:0;">' + highlightText(r.typeLabel, rawQ) + '</span>' +
+              '<span class="search-hit-badge">Bulunduğu yer: ' + escapeHtml(r.locs.join(", ")) + '</span>' +
+            '</div>' +
+            '<div class="entry-question">' + highlightText(r.title, rawQ) + '</div>' +
+            '<div class="entry-verse">' +
+              (r.ref ? '<strong>' + highlightText(r.ref, rawQ) + '</strong> ' : '') +
+              highlightText(r.body, rawQ) +
+            '</div>' +
+            (r.note
+              ? '<div class="entry-note">' + highlightText(r.note, rawQ) + '</div>'
+              : '') +
+            (isAyet ? '<span class="entry-open-hint">Ayeti ve Tefsirleri Aç &rarr;</span>' : '') +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    homeSearchResults.addEventListener("click", function (e) {
+      const card = e.target.closest("[data-open-ayet]");
+      if (!card) return;
+      const ayetId = card.getAttribute("data-open-ayet");
+      if (ayetId) {
+        openVerseDetail(ayetId, showHome);
+      }
+    });
+
+    homeSearchInput.addEventListener("input", renderHomeSearch);
+    homeSearchInput.addEventListener("focus", renderHomeSearch);
+    topSearchClearBtn.addEventListener("click", function () {
+      homeSearchInput.value = "";
+      renderHomeSearch();
+      homeSearchInput.focus();
+    });
+
+    function buildEntryCardHtml(item, q) {
+      const isAyet = Boolean(item.id);
+      const clickAttr = isAyet ? ' data-open-ayet="' + escapeHtml(item.id) + '"' : '';
+      const clickableCls = isAyet ? ' clickable-entry' : '';
+      return (
+        '<div class="entry' + clickableCls + '"' + clickAttr + '>' +
+          '<div class="entry-question">' + highlightText(item.question, q) + '</div>' +
+          '<div class="entry-verse"><strong>' + highlightText(item.ref, q) + '</strong> ' + highlightText(item.text, q) + '</div>' +
+          (item.note
+            ? '<div class="entry-note"><span class="entry-note-label">Not:</span>' + highlightText(item.note, q) + '</div>'
+            : '') +
+          (isAyet ? '<span class="entry-open-hint">Ayeti ve Tefsirleri Aç &rarr;</span>' : '') +
+        '</div>'
+      );
+    }
+
+    function renderCategoryWithSearch(opts) {
+      const {
+        categories,
+        gridId,
+        searchInput,
+        scopeSelect,
+        infoEl,
+        resultsEl,
+        onOpenCat,
+        noun
+      } = opts;
+
+      const grid = document.getElementById(gridId);
+      const rawQ = (searchInput.value || "").trim();
+      const q = rawQ.toLowerCase();
+      const scope = scopeSelect.value;
+
+      if (!categories || categories.length === 0) {
+        grid.innerHTML = '<div class="empty">Henüz ' + noun + ' başlığı eklenmedi.</div>';
+        resultsEl.classList.add("hidden");
+        resultsEl.innerHTML = "";
+        infoEl.textContent = "";
+        return;
+      }
+
+      if (!q) {
+        resultsEl.classList.add("hidden");
+        resultsEl.innerHTML = "";
+        grid.classList.remove("hidden");
+        grid.innerHTML = "";
+        const totalCount = categories.reduce(function (sum, c) { return sum + c.items.length; }, 0);
+        infoEl.textContent = categories.length + " başlık • Toplam " + totalCount + " " + noun;
+
+        categories.forEach(function (cat) {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.onclick = function () {
+            onOpenCat(cat.key);
+          };
+          card.innerHTML =
+            "<h2>" + escapeHtml(cat.title) + "</h2>" +
+            "<p>" + escapeHtml(cat.desc) + " (" + cat.items.length + ")</p>" +
+            "<span class='go-text'>Aç &rarr;</span>";
+          grid.appendChild(card);
+        });
+        return;
+      }
+
+      const matchedCats = categories.filter(function (cat) {
+        return (
+          cat.title.toLowerCase().indexOf(q) !== -1 ||
+          cat.desc.toLowerCase().indexOf(q) !== -1
+        );
+      });
+
+      let matchedItems = [];
+      if (scope === "all") {
+        categories.forEach(function (cat) {
+          cat.items.forEach(function (item) {
+            const locs = detectMatchLocations([
+              { label: "Başlık", value: cat.title },
+              { label: "Soru", value: item.question },
+              { label: "Kaynak", value: item.ref },
+              { label: "Metin", value: item.text },
+              { label: "Not", value: item.note }
+            ], q);
+            if (locs.length > 0) {
+              matchedItems.push({ cat: cat, item: item, locs: locs });
+            }
+          });
+        });
+      }
+
+      grid.innerHTML = "";
+      matchedCats.forEach(function (cat) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = function () {
+          onOpenCat(cat.key);
+        };
+        card.innerHTML =
+          "<h2>" + highlightText(cat.title, rawQ) + "</h2>" +
+          "<p>" + highlightText(cat.desc, rawQ) + " (" + cat.items.length + ")</p>" +
+          "<span class='go-text'>Aç &rarr;</span>";
+        grid.appendChild(card);
+      });
+      grid.classList.toggle("hidden", matchedCats.length === 0);
+
+      if (scope === "all") {
+        resultsEl.classList.remove("hidden");
+        if (matchedItems.length === 0) {
+          resultsEl.innerHTML = '<div class="empty">"' + escapeHtml(rawQ) + '" aramasına uygun ' + noun + ' bulunamadı.</div>';
+        } else {
+          resultsEl.innerHTML = matchedItems.map(function (entry) {
+            const isAyet = Boolean(entry.item.id);
+            const clickAttr = isAyet ? ' data-open-ayet="' + escapeHtml(entry.item.id) + '"' : '';
+            const clickableCls = isAyet ? ' clickable-entry' : '';
+            return (
+              '<div class="entry' + clickableCls + '"' + clickAttr + '>' +
+                '<div style="margin-bottom:8px;">' +
+                  '<span class="arg-verse-tag" style="margin-bottom:0;">' + highlightText(entry.cat.title, rawQ) + '</span>' +
+                  '<span class="search-hit-badge">Bulunduğu yer: ' + escapeHtml(entry.locs.join(", ")) + '</span>' +
+                '</div>' +
+                '<div class="entry-question">' + highlightText(entry.item.question, rawQ) + '</div>' +
+                '<div class="entry-verse"><strong>' + highlightText(entry.item.ref, rawQ) + '</strong> ' + highlightText(entry.item.text, rawQ) + '</div>' +
+                (entry.item.note
+                  ? '<div class="entry-note"><span class="entry-note-label">Not:</span>' + highlightText(entry.item.note, rawQ) + '</div>'
+                  : '') +
+                (isAyet ? '<span class="entry-open-hint">Ayeti ve Tefsirleri Aç &rarr;</span>' : '') +
+              '</div>'
+            );
+          }).join("");
+        }
+        infoEl.textContent = matchedCats.length + " başlık, " + matchedItems.length + " " + noun + " eşleşti";
+      } else {
+        resultsEl.classList.add("hidden");
+        resultsEl.innerHTML = "";
+        infoEl.textContent = matchedCats.length + " başlık eşleşti";
+      }
+    }
+
+    function renderAyetCategories() {
+      renderCategoryWithSearch({
+        categories: ayetCategories,
+        gridId: "ayetCatGrid",
+        searchInput: ayetCatSearchInput,
+        scopeSelect: ayetCatScopeSelect,
+        infoEl: ayetCatSearchInfo,
+        resultsEl: ayetCatSearchResults,
+        onOpenCat: openAyetCategory,
+        noun: "ayet"
+      });
+    }
+
+    function renderHadisCategories() {
+      renderCategoryWithSearch({
+        categories: hadisCategories,
+        gridId: "hadisCatGrid",
+        searchInput: hadisCatSearchInput,
+        scopeSelect: hadisCatScopeSelect,
+        infoEl: hadisCatSearchInfo,
+        resultsEl: hadisCatSearchResults,
+        onOpenCat: openHadisCategory,
+        noun: "hadis"
+      });
+    }
+
+    function openAyetCategories() {
+      hideAll();
+      renderAyetCategories();
+      ayetCategoriesSection.classList.remove("hidden");
+      backIslamBtn.style.display = "inline-block";
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    function openHadisCategories() {
+      hideAll();
+      renderHadisCategories();
+      hadisCategoriesSection.classList.remove("hidden");
+      backIslamBtn.style.display = "inline-block";
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    function renderFilteredContentItems() {
+      const container = document.getElementById("entriesContainer");
+      const rawQ = (contentSearchInput.value || "").trim();
+      const q = rawQ.toLowerCase();
+      currentHighlightQuery = rawQ;
+      const noteMode = contentNoteFilterSelect.value;
+
+      if (!activeContentItems || activeContentItems.length === 0) {
+        container.innerHTML = '<div class="empty">Henüz kayıt eklenmedi.</div>';
+        contentSearchInfo.textContent = "0 kayıt";
+        return;
+      }
+
+      const filtered = activeContentItems.filter(function (item) {
+        if (noteMode === "with-note" && !(item.note && item.note.trim())) {
+          return false;
+        }
+        if (!q) return true;
+        const hay = (
+          (item.question || "") + " " +
+          (item.ref || "") + " " +
+          (item.text || "") + " " +
+          (item.note || "")
+        ).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      contentSearchInfo.textContent = filtered.length + " / " + activeContentItems.length + " kayıt gösteriliyor";
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty">Filtreye uygun kayıt bulunamadı.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (item) {
+        return buildEntryCardHtml(item, rawQ);
+      }).join("");
+    }
+
+    let currentAyetCatKey = null;
+
+    function renderItems(items) {
+      activeContentItems = Array.isArray(items) ? items : [];
+      contentSearchInput.value = "";
+      contentNoteFilterSelect.value = "all";
+      renderFilteredContentItems();
+    }
+
+    function openAyetCategory(key) {
+      const cat = ayetCategories.find(function (c) { return c.key === key; });
+      if (!cat) return;
+      currentAyetCatKey = key;
+      hideAll();
+      document.getElementById("secTitle").textContent = cat.title;
+      document.getElementById("secDesc").textContent = cat.desc;
+      renderItems(cat.items);
+      contentSection.classList.remove("hidden");
+      backAyetlerBtn.style.display = "inline-block";
+      backIslamBtn.style.display = "inline-block";
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    document.addEventListener("click", function (e) {
+      const card = e.target.closest("[data-open-ayet]");
+      if (!card) return;
+      const ayetId = card.getAttribute("data-open-ayet");
+      if (!ayetId) return;
+      const retKey = currentAyetCatKey;
+      openVerseDetail(ayetId, function () {
+        if (retKey) {
+          openAyetCategory(retKey);
+        } else {
+          openAyetCategories();
+        }
+      });
+    });
+
+    function openHadisCategory(key) {
+      const cat = hadisCategories.find(function (c) { return c.key === key; });
+      if (!cat) return;
+      currentAyetCatKey = null;
+      hideAll();
+      document.getElementById("secTitle").textContent = cat.title;
+      document.getElementById("secDesc").textContent = cat.desc;
+      renderItems(cat.items);
+      contentSection.classList.remove("hidden");
+      backHadislerBtn.style.display = "inline-block";
+      backIslamBtn.style.display = "inline-block";
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    function openReligion(key) {
+      const data = otherData[key];
+      if (!data) return;
+      currentAyetCatKey = null;
+      hideAll();
+      document.getElementById("secTitle").textContent = data.title;
+      document.getElementById("secDesc").textContent = data.desc;
+      renderItems(data.items);
+      contentSection.classList.remove("hidden");
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    ayetCatSearchInput.addEventListener("input", renderAyetCategories);
+    ayetCatScopeSelect.addEventListener("change", renderAyetCategories);
+    hadisCatSearchInput.addEventListener("input", renderHadisCategories);
+    hadisCatScopeSelect.addEventListener("change", renderHadisCategories);
+    contentSearchInput.addEventListener("input", renderFilteredContentItems);
+    contentNoteFilterSelect.addEventListener("change", renderFilteredContentItems);
+
+    const blockedTerms = [
+      "siktir", "sikim", "sikik", "amcik", "amcık", "orospu", "oc", "oç",
+      "yarrak", "taşşak", "tassak", "ibne", "götveren", "gotveren", "kahpe",
+      "pezevenk", "sürtük", "surtuk", "kaltak", "fahişe", "fahise", "sikeyim"
+    ];
+
+    function normalizeForFilter(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/ı/g, "i")
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ş/g, "s")
+        .replace(/ö/g, "o")
+        .replace(/ç/g, "c")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function containsBlockedTerm(text) {
+      const norm = normalizeForFilter(text);
+      if (!norm) return false;
+      const tokens = norm.split(" ");
+      for (let i = 0; i < blockedTerms.length; i++) {
+        const term = blockedTerms[i];
+        if (tokens.indexOf(term) !== -1) return true;
+        if (term.length >= 5 && norm.indexOf(term) !== -1) return true;
+      }
+      return false;
+    }
+
+    function isSpamRepeat(text) {
+      const clean = String(text || "").trim();
+      if (clean.length >= 12 && /(.){7,}/i.test(clean)) return true;
+      return false;
+    }
+
+    function validatePublicText(text, label) {
+      if (containsBlockedTerm(text)) {
+        alert(label + " küfür veya hakaret içerdiği için yayınlanamadı. Argüman ve metin odaklı kalalım.");
+        return false;
+      }
+      if (isSpamRepeat(text)) {
+        alert(label + " tekrarlayan spam karakter içerdiği için engellendi.");
+        return false;
+      }
+      return true;
+    }
+
+    const ADMIN_PASSWORD = "sorgulayanlar819";
+    const ADMIN_SESSION_KEY = "dinAnalizAdminAuth_v1";
+    const ARG_STORAGE_KEY = "dinAnalizUserArguments_v1";
+    const CHAT_STORAGE_KEY = "dinAnalizGlobalChat_v1";
+    const CHAT_CLIENT_KEY = "dinAnalizChatClient_v1";
+
+    const versePickerBox = document.getElementById("versePickerBox");
+    const pickerCrumb = document.getElementById("pickerCrumb");
+    const pickerBackBtn = document.getElementById("pickerBackBtn");
+    const pickerContent = document.getElementById("pickerContent");
+    const selectedVerseBox = document.getElementById("selectedVerseBox");
+    const selectedVerseText = document.getElementById("selectedVerseText");
+    const changeVerseBtn = document.getElementById("changeVerseBtn");
+
+    const argumentForm = document.getElementById("argumentForm");
+    const argAuthor = document.getElementById("argAuthor");
+    const argText = document.getElementById("argText");
+    const argumentsList = document.getElementById("argumentsList");
+    const argCountBadge = document.getElementById("argCountBadge");
+
+    const chatFabBtn = document.getElementById("chatFabBtn");
+    const chatWidget = document.getElementById("chatWidget");
+    const chatCloseBtn = document.getElementById("chatCloseBtn");
+    const chatAdminToggleBtn = document.getElementById("chatAdminToggleBtn");
+    const chatAdminPanel = document.getElementById("chatAdminPanel");
+    const chatAdminLoginRow = document.getElementById("chatAdminLoginRow");
+    const chatAdminActiveRow = document.getElementById("chatAdminActiveRow");
+    const chatAdminPass = document.getElementById("chatAdminPass");
+    const chatEyeBtn = document.getElementById("chatEyeBtn");
+    const chatAdminLoginBtn = document.getElementById("chatAdminLoginBtn");
+    const chatAdminLogoutBtn = document.getElementById("chatAdminLogoutBtn");
+    const chatMessagesBox = document.getElementById("chatMessagesBox");
+    const chatEmojiBar = document.getElementById("chatEmojiBar");
+    const widgetChatForm = document.getElementById("widgetChatForm");
+    const widgetChatNick = document.getElementById("widgetChatNick");
+    const widgetChatInput = document.getElementById("widgetChatInput");
+    const chatWidgetSub = document.getElementById("chatWidgetSub");
+
+    let clientToken = "";
+    try {
+      clientToken = sessionStorage.getItem(CHAT_CLIENT_KEY) || "";
+      if (!clientToken) {
+        clientToken = "usr_" + Math.random().toString(36).slice(2, 9);
+        sessionStorage.setItem(CHAT_CLIENT_KEY, clientToken);
+      }
+    } catch (e) {
+      clientToken = "usr_local";
+    }
+
+    let isAdmin = false;
+    try {
+      isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+    } catch (e) {}
+
+    let pickerStep = "religion";
+    let pickerReligion = null;
+    let pickerCategoryKey = null;
+    let selectedVerseLabel = "";
+
+    const nickColors = [
+      "#f472b6",
+      "#38bdf8",
+      "#34d399",
+      "#fbbf24",
+      "#a78bfa",
+      "#fb7185"
+    ];
+
+    function getNickColor(name) {
+      const str = String(name || "Anonim");
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return nickColors[Math.abs(hash) % nickColors.length];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function syncAdminState() {
+      document.querySelectorAll("[data-admin-bar]").forEach(function (bar) {
+        const statusEl = bar.querySelector("[data-admin-status]");
+        const loginFormEl = bar.querySelector("[data-admin-login-form]");
+        const logoutBtnEl = bar.querySelector("[data-admin-logout-btn]");
+        const passInputEl = bar.querySelector("[data-admin-pass]");
+        const eyeBtnEl = bar.querySelector("[data-eye-btn]");
+
+        if (isAdmin) {
+          statusEl.textContent = "Yönetici Modu Aktif (@thefactsdebate)";
+          statusEl.classList.add("active");
+          loginFormEl.classList.add("hidden");
+          logoutBtnEl.classList.remove("hidden");
+          if (passInputEl) passInputEl.type = "password";
+          if (eyeBtnEl) eyeBtnEl.textContent = "👁️";
+        } else {
+          statusEl.textContent = "Ziyaretçi Modu";
+          statusEl.classList.remove("active");
+          loginFormEl.classList.remove("hidden");
+          logoutBtnEl.classList.add("hidden");
+        }
+      });
+
+      if (isAdmin) {
+        adminBackupPanel.classList.remove("hidden");
+        chatAdminLoginRow.classList.add("hidden");
+        chatAdminActiveRow.classList.remove("hidden");
+        chatWidgetSub.textContent = "Yönetici modu aktif • Mesaj silebilirsin";
+      } else {
+        adminBackupPanel.classList.add("hidden");
+        chatAdminLoginRow.classList.remove("hidden");
+        chatAdminActiveRow.classList.add("hidden");
+        chatWidgetSub.textContent = "Herkes burada anlık yazışabilir";
+      }
+      chatAdminPass.type = "password";
+      chatEyeBtn.textContent = "👁️";
+
+      renderArguments();
+      renderChatMessages();
+    }
+
+    function tryAdminLogin(rawPass) {
+      if (rawPass === ADMIN_PASSWORD) {
+        isAdmin = true;
+        try {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        } catch (e) {}
+        document.querySelectorAll("[data-admin-pass]").forEach(function (inp) {
+          inp.value = "";
+        });
+        chatAdminPass.value = "";
+        syncAdminState();
+      } else {
+        alert("Hatalı yönetici şifresi.");
+      }
+    }
+
+    function doAdminLogout() {
+      isAdmin = false;
+      try {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+      syncAdminState();
+    }
+
+    exportJsonBtn.addEventListener("click", function () {
+      if (!isAdmin) return;
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        arguments: loadArguments(),
+        chatMessages: loadChatMessages()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "din-analiz-yedek.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    importJsonTriggerBtn.addEventListener("click", function () {
+      if (!isAdmin) return;
+      importJsonFileInput.click();
+    });
+
+    importJsonFileInput.addEventListener("change", function (e) {
+      if (!isAdmin) return;
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.arguments)) {
+            saveArguments(parsed.arguments);
+          }
+          if (Array.isArray(parsed.chatMessages)) {
+            saveChatMessages(parsed.chatMessages);
+          }
+          renderArguments();
+          renderChatMessages();
+          alert("Yedek başarıyla yüklendi.");
+        } catch (err) {
+          alert("Geçersiz JSON dosyası.");
+        }
+        importJsonFileInput.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    document.querySelectorAll("[data-admin-bar]").forEach(function (bar) {
+      const passInputEl = bar.querySelector("[data-admin-pass]");
+      const eyeBtnEl = bar.querySelector("[data-eye-btn]");
+      const loginBtnEl = bar.querySelector("[data-admin-login-btn]");
+      const logoutBtnEl = bar.querySelector("[data-admin-logout-btn]");
+
+      eyeBtnEl.addEventListener("click", function () {
+        const hiddenNow = passInputEl.type === "password";
+        passInputEl.type = hiddenNow ? "text" : "password";
+        eyeBtnEl.textContent = hiddenNow ? "🙈" : "👁️";
+      });
+
+      loginBtnEl.addEventListener("click", function () {
+        tryAdminLogin(passInputEl.value);
+      });
+
+      passInputEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          tryAdminLogin(passInputEl.value);
+        }
+      });
+
+      logoutBtnEl.addEventListener("click", doAdminLogout);
+    });
+
+    chatFabBtn.addEventListener("click", function () {
+      const willOpen = chatWidget.classList.contains("hidden");
+      chatWidget.classList.toggle("hidden");
+      if (willOpen) {
+        renderChatMessages();
+        setTimeout(function () {
+          widgetChatInput.focus();
+        }, 50);
+      }
+    });
+
+    chatCloseBtn.addEventListener("click", function () {
+      chatWidget.classList.add("hidden");
+    });
+
+    chatAdminToggleBtn.addEventListener("click", function () {
+      chatAdminPanel.classList.toggle("hidden");
+    });
+
+    chatEyeBtn.addEventListener("click", function () {
+      const hiddenNow = chatAdminPass.type === "password";
+      chatAdminPass.type = hiddenNow ? "text" : "password";
+      chatEyeBtn.textContent = hiddenNow ? "🙈" : "👁️";
+    });
+
+    chatAdminLoginBtn.addEventListener("click", function () {
+      tryAdminLogin(chatAdminPass.value);
+    });
+
+    chatAdminPass.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        tryAdminLogin(chatAdminPass.value);
+      }
+    });
+
+    chatAdminLogoutBtn.addEventListener("click", doAdminLogout);
+
+    chatEmojiBar.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-emoji]");
+      if (!btn) return;
+      const emoji = btn.getAttribute("data-emoji");
+      widgetChatInput.value = (widgetChatInput.value + " " + emoji).trim();
+      widgetChatInput.focus();
+    });
+
+    function setSelectedVerse(label) {
+      selectedVerseLabel = label;
+      if (selectedVerseLabel) {
+        selectedVerseText.textContent = "Seçilen: " + selectedVerseLabel;
+        selectedVerseBox.classList.remove("hidden");
+        versePickerBox.classList.add("hidden");
+      } else {
+        selectedVerseText.textContent = "";
+        selectedVerseBox.classList.add("hidden");
+        versePickerBox.classList.remove("hidden");
+      }
+    }
+
+    function resetPickerToReligions() {
+      pickerStep = "religion";
+      pickerReligion = null;
+      pickerCategoryKey = null;
+      renderPicker();
+    }
+
+    function renderPicker() {
+      pickerContent.innerHTML = "";
+
+      if (pickerStep === "religion") {
+        pickerCrumb.textContent = "1. Adım: Din Seç";
+        pickerBackBtn.classList.add("hidden");
+
+        const grid = document.createElement("div");
+        grid.className = "picker-grid";
+
+        const religions = [
+          { key: "islam", title: "İslamiyet 📖", sub: "Ayetler ve Hadisler" },
+          { key: "hristiyanlik", title: "Hristiyanlık ✝️", sub: "İncil ve metinler" },
+          { key: "yahudilik", title: "Yahudilik ✡️", sub: "Tevrat ve metinler" }
+        ];
+
+        religions.forEach(function (rel) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "picker-choice";
+          btn.innerHTML = "<strong>" + escapeHtml(rel.title) + "</strong><span>" + escapeHtml(rel.sub) + "</span>";
+          btn.onclick = function () {
+            if (rel.key === "islam") {
+              pickerReligion = "islam";
+              pickerStep = "islamSub";
+              renderPicker();
+            } else {
+              const items = (otherData[rel.key] && otherData[rel.key].items) || [];
+              if (items.length === 0) {
+                setSelectedVerse(rel.title + " — Henüz kayıt eklenmemiş metin");
+              } else {
+                pickerReligion = rel.key;
+                pickerStep = "otherList";
+                renderPicker();
+              }
+            }
+          };
+          grid.appendChild(btn);
+        });
+
+        pickerContent.appendChild(grid);
+        return;
+      }
+
+      if (pickerStep === "islamSub") {
+        pickerCrumb.textContent = "İslamiyet > Bölüm Seç";
+        pickerBackBtn.classList.remove("hidden");
+
+        const grid = document.createElement("div");
+        grid.className = "picker-grid";
+
+        const ayetBtn = document.createElement("button");
+        ayetBtn.type = "button";
+        ayetBtn.className = "picker-choice";
+        ayetBtn.innerHTML = "<strong>Ayetler 📜</strong><span>Konu başlıklarına göre ayetler</span>";
+        ayetBtn.onclick = function () {
+          pickerStep = "category";
+          renderPicker();
+        };
+
+        const hadisBtn = document.createElement("button");
+        hadisBtn.type = "button";
+        hadisBtn.className = "picker-choice";
+        const hadisTotal = hadisCategories.reduce(function (acc, c) { return acc + (c.items ? c.items.length : 0); }, 0);
+        hadisBtn.innerHTML = "<strong>Hadisler 📚</strong><span>" + (hadisTotal > 0 ? hadisTotal + " hadis (" + hadisCategories.length + " başlık)" : "Henüz kayıt yok") + "</span>";
+        hadisBtn.onclick = function () {
+          if (hadisCategories.length === 0) {
+            setSelectedVerse("İslamiyet > Hadisler (Henüz başlık eklenmedi)");
+          } else {
+            pickerStep = "hadisCategory";
+            renderPicker();
+          }
+        };
+
+        grid.appendChild(ayetBtn);
+        grid.appendChild(hadisBtn);
+        pickerContent.appendChild(grid);
+        return;
+      }
+
+      if (pickerStep === "category") {
+        pickerCrumb.textContent = "İslamiyet > Ayetler > Başlık Seç";
+        pickerBackBtn.classList.remove("hidden");
+
+        const grid = document.createElement("div");
+        grid.className = "picker-grid";
+
+        ayetCategories.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "picker-choice";
+          btn.innerHTML = "<strong>" + escapeHtml(cat.title) + "</strong><span>" + cat.items.length + " ayet</span>";
+          btn.onclick = function () {
+            pickerCategoryKey = cat.key;
+            pickerStep = "verse";
+            renderPicker();
+          };
+          grid.appendChild(btn);
+        });
+
+        pickerContent.appendChild(grid);
+        return;
+      }
+
+      if (pickerStep === "verse") {
+        const cat = ayetCategories.find(function (c) { return c.key === pickerCategoryKey; });
+        if (!cat) {
+          pickerStep = "category";
+          renderPicker();
+          return;
+        }
+
+        pickerCrumb.textContent = "İslamiyet > " + cat.title + " > Ayet Seç";
+        pickerBackBtn.classList.remove("hidden");
+
+        const listEl = document.createElement("div");
+        listEl.className = "picker-verse-list";
+
+        cat.items.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "picker-verse-item";
+          const cleanRef = item.ref.replace(/:$/, "");
+          btn.innerHTML = "<strong>" + escapeHtml(cleanRef) + "</strong><span>" + escapeHtml(item.question) + "</span>";
+          btn.onclick = function () {
+            setSelectedVerse(cleanRef + " — " + item.question);
+          };
+          listEl.appendChild(btn);
+        });
+
+        pickerContent.appendChild(listEl);
+        return;
+      }
+
+      if (pickerStep === "hadisCategory") {
+        pickerCrumb.textContent = "İslamiyet > Hadisler > Başlık Seç";
+        pickerBackBtn.classList.remove("hidden");
+
+        const grid = document.createElement("div");
+        grid.className = "picker-grid";
+
+        hadisCategories.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "picker-choice";
+          btn.innerHTML = "<strong>" + escapeHtml(cat.title) + "</strong><span>" + cat.items.length + " hadis</span>";
+          btn.onclick = function () {
+            pickerCategoryKey = cat.key;
+            pickerStep = "hadisList";
+            renderPicker();
+          };
+          grid.appendChild(btn);
+        });
+
+        pickerContent.appendChild(grid);
+        return;
+      }
+
+      if (pickerStep === "hadisList") {
+        const cat = hadisCategories.find(function (c) { return c.key === pickerCategoryKey; });
+        if (!cat) {
+          pickerStep = "hadisCategory";
+          renderPicker();
+          return;
+        }
+
+        pickerCrumb.textContent = "İslamiyet > " + cat.title + " > Hadis Seç";
+        pickerBackBtn.classList.remove("hidden");
+
+        const listEl = document.createElement("div");
+        listEl.className = "picker-verse-list";
+        (cat.items || []).forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "picker-verse-item";
+          const cleanRef = (item.ref || "Hadis").replace(/:$/, "");
+          btn.innerHTML = "<strong>" + escapeHtml(cleanRef) + "</strong><span>" + escapeHtml(item.question || item.text) + "</span>";
+          btn.onclick = function () {
+            setSelectedVerse(cleanRef + " — " + (item.question || item.text));
+          };
+          listEl.appendChild(btn);
+        });
+        pickerContent.appendChild(listEl);
+        return;
+      }
+
+      if (pickerStep === "otherList") {
+        const relData = otherData[pickerReligion];
+        pickerCrumb.textContent = (relData ? relData.title : "") + " > Metin Seç";
+        pickerBackBtn.classList.remove("hidden");
+
+        const listEl = document.createElement("div");
+        listEl.className = "picker-verse-list";
+        (relData ? relData.items : []).forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "picker-verse-item";
+          btn.innerHTML = "<strong>" + escapeHtml(item.ref || relData.title) + "</strong><span>" + escapeHtml(item.question || item.text) + "</span>";
+          btn.onclick = function () {
+            setSelectedVerse((item.ref || relData.title) + " — " + (item.question || item.text));
+          };
+          listEl.appendChild(btn);
+        });
+        pickerContent.appendChild(listEl);
+      }
+    }
+
+    pickerBackBtn.addEventListener("click", function () {
+      if (pickerStep === "verse") {
+        pickerStep = "category";
+      } else if (pickerStep === "hadisList") {
+        pickerStep = "hadisCategory";
+      } else if (pickerStep === "category" || pickerStep === "hadisCategory") {
+        pickerStep = "islamSub";
+      } else if (pickerStep === "islamSub" || pickerStep === "otherList") {
+        pickerReligion = null;
+        pickerStep = "religion";
+      }
+      renderPicker();
+    });
+
+    changeVerseBtn.addEventListener("click", function () {
+      setSelectedVerse("");
+      resetPickerToReligions();
+    });
+
+    function loadArguments() {
+      try {
+        const raw = localStorage.getItem(ARG_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(function (item, idx) {
+          return {
+            id: item.id || ("arg_" + idx + "_" + (item.date || "")),
+            ts: Number(item.ts) || (Date.now() - idx * 1000),
+            verse: item.verse || "",
+            author: item.author || "Anonim",
+            text: item.text || "",
+            date: item.date || "",
+            adminReply: item.adminReply || null
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveArguments(list) {
+      try {
+        localStorage.setItem(ARG_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function loadChatMessages() {
+      try {
+        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(function (msg, idx) {
+          return {
+            id: msg.id || ("chat_" + idx + "_" + (msg.date || "")),
+            author: msg.author || "Anonim",
+            text: msg.text || "",
+            date: msg.date || "",
+            client: msg.client || ""
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveChatMessages(list) {
+      try {
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function updateArgCountBadge() {
+      const count = loadArguments().length;
+      argCountBadge.textContent = count > 0
+        ? "Argüman Yaz (" + count + ") →"
+        : "Argüman Yaz →";
+    }
+
+    function deleteArgument(argId) {
+      if (!isAdmin) return;
+      const list = loadArguments().filter(function (item) {
+        return item.id !== argId;
+      });
+      saveArguments(list);
+      renderArguments();
+    }
+
+    function saveAdminReply(argId, replyText) {
+      if (!isAdmin) return;
+      const clean = String(replyText || "").trim();
+      const list = loadArguments();
+      const target = list.find(function (item) {
+        return item.id === argId;
+      });
+      if (!target) return;
+
+      if (!clean) {
+        target.adminReply = null;
+      } else {
+        target.adminReply = {
+          text: clean,
+          date: new Date().toLocaleString("tr-TR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        };
+      }
+      saveArguments(list);
+      renderArguments();
+    }
+
+    function deleteChatMessage(msgId) {
+      if (!isAdmin) return;
+      const list = loadChatMessages().filter(function (m) {
+        return m.id !== msgId;
+      });
+      saveChatMessages(list);
+      renderChatMessages();
+    }
+
+    function renderArguments() {
+      const rawList = loadArguments();
+      updateArgCountBadge();
+      argumentsList.innerHTML = "";
+
+      if (rawList.length === 0) {
+        argFilterInfo.textContent = "0 argüman";
+        argumentsList.innerHTML = '<div class="empty">Henüz argüman yazılmadı. İlk karşı argümanı sen yaz.</div>';
+        return;
+      }
+
+      const rawQ = (argSearchInput.value || "").trim();
+      const q = rawQ.toLowerCase();
+      const replyFilter = argReplyFilterSelect.value;
+      const sortMode = argSortSelect.value;
+
+      let filtered = rawList.filter(function (arg) {
+        const hasReply = Boolean(arg.adminReply && arg.adminReply.text);
+        if (replyFilter === "replied" && !hasReply) return false;
+        if (replyFilter === "unreplied" && hasReply) return false;
+        if (!q) return true;
+        const hay = (
+          (arg.verse || "") + " " +
+          (arg.author || "") + " " +
+          (arg.text || "") + " " +
+          ((arg.adminReply && arg.adminReply.text) || "")
+        ).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      filtered = filtered.slice().sort(function (a, b) {
+        const ta = Number(a.ts) || 0;
+        const tb = Number(b.ts) || 0;
+        return sortMode === "oldest" ? ta - tb : tb - ta;
+      });
+
+      argFilterInfo.textContent = filtered.length + " / " + rawList.length + " argüman gösteriliyor";
+
+      if (filtered.length === 0) {
+        argumentsList.innerHTML = '<div class="empty">Filtreye uygun argüman bulunamadı.</div>';
+        return;
+      }
+
+      filtered.forEach(function (arg) {
+        const div = document.createElement("div");
+        div.className = "entry";
+
+        const locs = q ? detectMatchLocations([
+          { label: "Seçilen Metin", value: arg.verse },
+          { label: "Takma Ad", value: arg.author },
+          { label: "Argüman", value: arg.text },
+          { label: "Yönetici Cevabı", value: arg.adminReply && arg.adminReply.text }
+        ], q) : [];
+
+        let replyHtml = "";
+        if (arg.adminReply && arg.adminReply.text) {
+          replyHtml =
+            '<div class="admin-reply-box">' +
+              '<div class="admin-reply-header">' +
+                '<span>@thefactsdebate (Yönetici Cevabı)</span>' +
+                '<span>' + escapeHtml(arg.adminReply.date || "") + '</span>' +
+              '</div>' +
+              '<div class="admin-reply-text">' + highlightText(arg.adminReply.text, rawQ) + '</div>' +
+            '</div>';
+        }
+
+        div.innerHTML =
+          '<div style="margin-bottom:8px;">' +
+            '<span class="arg-verse-tag" style="margin-bottom:0;">' + highlightText(arg.verse, rawQ) + '</span>' +
+            (locs.length > 0 ? '<span class="search-hit-badge">Bulunduğu yer: ' + escapeHtml(locs.join(", ")) + '</span>' : '') +
+          '</div>' +
+          '<div class="arg-meta">' +
+            '<strong>' + highlightText(arg.author || "Anonim", rawQ) + '</strong>' +
+            '<span>' + escapeHtml(arg.date || "") + '</span>' +
+          '</div>' +
+          '<div class="arg-body">' + highlightText(arg.text, rawQ) + '</div>' +
+          replyHtml;
+
+        if (isAdmin) {
+          const controls = document.createElement("div");
+          controls.className = "admin-controls";
+
+          const topRow = document.createElement("div");
+          topRow.className = "admin-controls-top";
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "admin-btn danger";
+          delBtn.textContent = "Argümanı Sil";
+          delBtn.onclick = function () {
+            deleteArgument(arg.id);
+          };
+          topRow.appendChild(delBtn);
+
+          const replyForm = document.createElement("div");
+          replyForm.className = "admin-reply-form";
+
+          const replyArea = document.createElement("textarea");
+          replyArea.className = "admin-reply-textarea";
+          replyArea.placeholder = "Bu argümana yönetici cevabı yaz...";
+          replyArea.value = (arg.adminReply && arg.adminReply.text) ? arg.adminReply.text : "";
+
+          const replyBtnRow = document.createElement("div");
+          replyBtnRow.style.display = "flex";
+          replyBtnRow.style.gap = "8px";
+          replyBtnRow.style.flexWrap = "wrap";
+
+          const saveReplyBtn = document.createElement("button");
+          saveReplyBtn.type = "button";
+          saveReplyBtn.className = "admin-btn primary";
+          saveReplyBtn.textContent = (arg.adminReply && arg.adminReply.text) ? "Cevabı Güncelle" : "Cevap Yaz";
+          saveReplyBtn.onclick = function () {
+            saveAdminReply(arg.id, replyArea.value);
+          };
+
+          replyBtnRow.appendChild(saveReplyBtn);
+
+          if (arg.adminReply && arg.adminReply.text) {
+            const clearReplyBtn = document.createElement("button");
+            clearReplyBtn.type = "button";
+            clearReplyBtn.className = "admin-btn";
+            clearReplyBtn.textContent = "Cevabı Kaldır";
+            clearReplyBtn.onclick = function () {
+              saveAdminReply(arg.id, "");
+            };
+            replyBtnRow.appendChild(clearReplyBtn);
+          }
+
+          replyForm.appendChild(replyArea);
+          replyForm.appendChild(replyBtnRow);
+
+          controls.appendChild(topRow);
+          controls.appendChild(replyForm);
+          div.appendChild(controls);
+        }
+
+        argumentsList.appendChild(div);
+      });
+    }
+
+    argSearchInput.addEventListener("input", renderArguments);
+    argReplyFilterSelect.addEventListener("change", renderArguments);
+    argSortSelect.addEventListener("change", renderArguments);
+
+    function renderChatMessages() {
+      const msgs = loadChatMessages();
+      chatMessagesBox.innerHTML = "";
+
+      if (msgs.length === 0) {
+        chatMessagesBox.innerHTML = '<div class="chat-empty">Sohbet odası hazır! İlk mesajı sen gönder 💬</div>';
+        return;
+      }
+
+      msgs.forEach(function (msg) {
+        const isMine = msg.client && msg.client === clientToken;
+        const authorName = msg.author || "Anonim";
+        const accent = getNickColor(authorName);
+        const initial = authorName.charAt(0).toUpperCase();
+
+        const row = document.createElement("div");
+        row.className = "chat-msg-row " + (isMine ? "mine" : "other");
+
+        const avatar = document.createElement("div");
+        avatar.className = "chat-avatar";
+        avatar.style.backgroundColor = accent;
+        avatar.textContent = initial;
+
+        const bubble = document.createElement("div");
+        bubble.className = "chat-bubble";
+
+        bubble.innerHTML =
+          '<div class="chat-bubble-top">' +
+            '<span class="chat-bubble-author" style="color:' + accent + ';">' + escapeHtml(authorName) + '</span>' +
+            '<span class="chat-bubble-time">' + escapeHtml(msg.date || "") + '</span>' +
+          '</div>' +
+          '<div class="chat-bubble-text">' + escapeHtml(msg.text) + '</div>';
+
+        if (isAdmin) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "chat-bubble-del";
+          delBtn.textContent = "Sil";
+          delBtn.onclick = function () {
+            deleteChatMessage(msg.id);
+          };
+          bubble.appendChild(delBtn);
+        }
+
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        chatMessagesBox.appendChild(row);
+      });
+
+      chatMessagesBox.scrollTop = chatMessagesBox.scrollHeight;
+    }
+
+    widgetChatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const textVal = widgetChatInput.value.trim();
+      if (!textVal) return;
+
+      const authorVal = widgetChatNick.value.trim() || "Anonim";
+      if (!validatePublicText(authorVal, "Takma ad")) return;
+      if (!validatePublicText(textVal, "Mesaj")) return;
+
+      const timeStr = new Date().toLocaleTimeString("tr-TR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const msgs = loadChatMessages();
+      msgs.push({
+        id: "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        author: authorVal,
+        text: textVal,
+        date: timeStr,
+        client: clientToken
+      });
+      saveChatMessages(msgs);
+
+      widgetChatInput.value = "";
+      renderChatMessages();
+      widgetChatInput.focus();
+    });
+
+    function openArgumentsPage() {
+      hideAll();
+      setSelectedVerse("");
+      resetPickerToReligions();
+      argSearchInput.value = "";
+      argReplyFilterSelect.value = "all";
+      argSortSelect.value = "newest";
+      syncAdminState();
+      argumentsSection.classList.remove("hidden");
+      homeBtn.style.display = "inline-block";
+      window.scrollTo(0, 0);
+    }
+
+    argumentForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!selectedVerseLabel) {
+        alert("Lütfen önce adımlardan bir ayet veya hadis seç.");
+        return;
+      }
+      const textVal = argText.value.trim();
+      if (!textVal) return;
+
+      const authorVal = argAuthor.value.trim() || "Anonim";
+      if (!validatePublicText(authorVal, "Takma ad")) return;
+      if (!validatePublicText(textVal, "Argüman")) return;
+
+      const nowTs = Date.now();
+      const nowStr = new Date(nowTs).toLocaleString("tr-TR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const currentList = loadArguments();
+      currentList.unshift({
+        id: "arg_" + nowTs + "_" + Math.random().toString(36).slice(2, 7),
+        ts: nowTs,
+        verse: selectedVerseLabel,
+        author: authorVal,
+        text: textVal,
+        date: nowStr,
+        adminReply: null
+      });
+      saveArguments(currentList);
+
+      argText.value = "";
+      renderArguments();
+      renderHomeSearch();
+    });
+
+    let currentScreen = "home";
+    let isHandlingPopState = false;
+
+    function pushScreenState(screenName, extraKey) {
+      if (isHandlingPopState) return;
+      try {
+        history.pushState({ screen: screenName, extraKey: extraKey || null }, "", "");
+      } catch (e) {}
+    }
+
+    function setScreenState(screenName, extraKey) {
+      currentScreen = screenName;
+      pushScreenState(screenName, extraKey);
+    }
+
+    const _origShowHome = showHome;
+    showHome = function () {
+      _origShowHome();
+      setScreenState("home");
+    };
+
+    const _origOpenIslamHub = openIslamHub;
+    openIslamHub = function () {
+      _origOpenIslamHub();
+      setScreenState("islamHub");
+    };
+
+    const _origOpenAyetCategories = openAyetCategories;
+    openAyetCategories = function () {
+      _origOpenAyetCategories();
+      setScreenState("ayetCategories");
+    };
+
+    const _origOpenHadisCategories = openHadisCategories;
+    openHadisCategories = function () {
+      _origOpenHadisCategories();
+      setScreenState("hadisCategories");
+    };
+
+    const _origOpenAyetCategory = openAyetCategory;
+    openAyetCategory = function (key) {
+      _origOpenAyetCategory(key);
+      setScreenState("ayetCategory", key);
+    };
+
+    const _origOpenHadisCategory = openHadisCategory;
+    openHadisCategory = function (key) {
+      _origOpenHadisCategory(key);
+      setScreenState("hadisCategory", key);
+    };
+
+    const _origOpenReligion = openReligion;
+    openReligion = function (key) {
+      _origOpenReligion(key);
+      setScreenState("religion", key);
+    };
+
+    const _origOpenArgumentsPage = openArgumentsPage;
+    openArgumentsPage = function () {
+      _origOpenArgumentsPage();
+      setScreenState("arguments");
+    };
+
+    try {
+      history.replaceState({ screen: "home", extraKey: null }, "", "");
+    } catch (e) {}
+
+    window.addEventListener("popstate", function (event) {
+      isHandlingPopState = true;
+      try {
+        if (currentScreen === "ayetCategory") {
+          _origOpenAyetCategories();
+          currentScreen = "ayetCategories";
+        } else if (currentScreen === "hadisCategory") {
+          _origOpenHadisCategories();
+          currentScreen = "hadisCategories";
+        } else if (currentScreen === "ayetCategories" || currentScreen === "hadisCategories") {
+          _origOpenIslamHub();
+          currentScreen = "islamHub";
+        } else if (currentScreen === "islamHub" || currentScreen === "religion" || currentScreen === "arguments") {
+          _origShowHome();
+          currentScreen = "home";
+        } else {
+          if (event.state && event.state.screen === "home") {
+            _origShowHome();
+            currentScreen = "home";
+          }
+        }
+      } finally {
+        isHandlingPopState = false;
+      }
+    });
+
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIconOrb = document.getElementById("themeIconOrb");
+    const themeLabel = document.getElementById("themeLabel");
+    let isLightMode = false;
+    let themeAnimTimer = null;
+
+    function applyTheme(light) {
+      isLightMode = light;
+
+      themeToggleBtn.classList.remove("animating");
+      void themeToggleBtn.offsetWidth;
+      themeToggleBtn.classList.add("animating");
+
+      themeLabel.classList.add("fade-out");
+
+      setTimeout(function () {
+        if (isLightMode) {
+          document.body.classList.add("light-mode");
+          themeIconOrb.textContent = "🌙";
+          themeLabel.textContent = "Gece Modu";
+        } else {
+          document.body.classList.remove("light-mode");
+          themeIconOrb.textContent = "☀️";
+          themeLabel.textContent = "Sabah Modu";
+        }
+        themeLabel.classList.remove("fade-out");
+      }, 150);
+
+      if (themeAnimTimer) clearTimeout(themeAnimTimer);
+      themeAnimTimer = setTimeout(function () {
+        themeToggleBtn.classList.remove("animating");
+      }, 600);
+    }
+
+    themeToggleBtn.addEventListener("click", function () {
+      applyTheme(!isLightMode);
+    });
+
+    homeBtn.addEventListener("click", showHome);
+    logoBtn.addEventListener("click", showHome);
+    backIslamBtn.addEventListener("click", openIslamHub);
+    backAyetlerBtn.addEventListener("click", openAyetCategories);
+    backHadislerBtn.addEventListener("click", openHadisCategories);
+
+    updateArgCountBadge();
+    syncAdminState();
+    renderHomeSearch();
+  </script>
+</body>
+</html>
